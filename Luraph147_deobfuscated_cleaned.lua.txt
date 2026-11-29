@@ -1,76 +1,77 @@
--- Readability-cleaned copy of Luraph147_deobfuscated.lua (8).txt
--- Formatting and safe descriptive renames only.
--- Original control flow and expressions are intentionally preserved.
--- Known limitations from the source:
+-- FULL-FILE READABILITY PASS
+-- Descriptive identifiers replace abbreviated/generated names throughout.
+-- Formatting and identifier changes only; control flow and expressions are preserved.
+-- Names such as temporaryValue78 and capturedValue0 are descriptive placeholders,
+-- not claims about the original variables' exact meanings.
+-- Known source limitations:
 --   * Captured prototype 27 was not lifted.
---   * Several VM loop variables remain unresolved in this standalone output.
---   * Complex state-machine functions retain generated variable names because
---     their meanings cannot be inferred safely from this file alone.
+--   * VM loop-control values remain unresolved in this standalone output.
+--   * State-machine control flow has not been rewritten because doing so without
+--     the missing runtime context could change program behavior.
 
-local function createStyledTextButton(container, buttonText, yOffset, backgroundColor, foregroundColor)
-	local button = Instance.new("TextButton", container)
-	local buttonSize = UDim2.new(1, -28, 0, 36)
-	button.Size = buttonSize
-	button.Position = buttonSize.fromOffset(14, yOffset)
-	button.BackgroundColor3 = backgroundColor
-	button.TextColor3 = foregroundColor
-	button.Font = Enum.Font.GothamBold
-	button.TextSize = 14
-	button.Text = buttonText
-	button.AutoButtonColor = false
-	Instance.new("UICorner", button).CornerRadius = ("UICorner").new(0, 8)
-	local mouseEnterSignal = button.MouseEnter
-	local signal = mouseEnterSignal
-	local connectSignal = mouseEnterSignal.Connect
+local function createStyledTextButton(parent, text, argumentValues, backgroundColor3, textColor3)
+	local textButton = Instance.new("TextButton", parent)
+	local udim2 = UDim2.new(1, -28, 0, 36)
+	textButton.Size = udim2
+	textButton.Position = udim2.fromOffset(14, argumentValues)
+	textButton.BackgroundColor3 = backgroundColor3
+	textButton.TextColor3 = textColor3
+	textButton.Font = Enum.Font.GothamBold
+	textButton.TextSize = 14
+	textButton.Text = text
+	textButton.AutoButtonColor = false
+	Instance.new("UICorner", textButton).CornerRadius = ("UICorner").new(0, 8)
+	local mouseEnter = textButton.MouseEnter
+	local temporaryValue78 = mouseEnter
+	local connect = mouseEnter.Connect
 
-	connectSignal(signal, function()
-		button.BackgroundColor3 = backgroundColor:Lerp(Color3.new(1, 1, 1), 0.08)
+	connect(temporaryValue78, function()
+		textButton.BackgroundColor3 = backgroundColor3:Lerp(Color3.new(1, 1, 1), 0.08)
 	end)
 
-	connectSignal:Connect(function()
-		button.BackgroundColor3 = backgroundColor
+	connect:Connect(function()
+		textButton.BackgroundColor3 = backgroundColor3
 	end)
 
-	return button
+	return textButton
 end
 
+local function applyRecoveredValue(capturedValue0, capturedValue1, capturedValue2, capturedValue4, argumentValues)
+	local numericValue9 = argumentValues[1]
+	local temporaryValue78 = argumentValues[2]
 
-local function recovered_proto_p_29(upvalue0, upvalue1, upvalue2, upvalue4, arg)
-	local n9 = arg[1]
-	local v78 = arg[2]
-
-	if v78 ~= "boolean" then
-		if v78 ~= "string" then
-			if v78 == "number" then
-				if n9 ~= 0 then
-					n9 = -n9
+	if temporaryValue78 ~= "boolean" then
+		if temporaryValue78 ~= "string" then
+			if temporaryValue78 == "number" then
+				if numericValue9 ~= 0 then
+					numericValue9 = -numericValue9
 				end
 			end
-		elseif not (upvalue0(nil, 1, 1) ~= 0) then
-			n9 = string.sub(n9, 2)
+		elseif not (capturedValue0(nil, 1, 1) ~= 0) then
+			numericValue9 = string.sub(numericValue9, 2)
 		else
-			local n10 = (n9 * upvalue0(n9, 2, 2) + 43) % 256
+			local numericValue10 = (numericValue9 * capturedValue0(numericValue9, 2, 2) + 43) % 256
 
-			if not (#n9 >= 600) then
-				local str2 = ""
+			if not (#numericValue9 >= 600) then
+				local stringValue2 = ""
 
 				while true do
-					local v79
+					local temporaryValue79
 
-					if not (z_1 <= 0) then
-						if i_1 <= Q_1 then
-							v79 = i_1
-							str2 ..= upvalue2[bit32.bxor(upvalue0(nil, v79), n10)]
-							n10 = (upvalue1 * n10 + 43) % 256
+					if not (firstLoopDirection <= 0) then
+						if firstLoopIndex <= firstLoopBoundary then
+							temporaryValue79 = firstLoopIndex
+							stringValue2 ..= capturedValue2[bit32.bxor(capturedValue0(nil, temporaryValue79), numericValue10)]
+							numericValue10 = (capturedValue1 * numericValue10 + 43) % 256
 							continue
 						end
 
 						break
 					else
-						if i_1 >= Q_1 then
-							v79 = i_1
-							str2 ..= upvalue2[bit32.bxor(upvalue0(nil, v79), n10)]
-							n10 = (upvalue1 * n10 + 43) % 256
+						if firstLoopIndex >= firstLoopBoundary then
+							temporaryValue79 = firstLoopIndex
+							stringValue2 ..= capturedValue2[bit32.bxor(capturedValue0(nil, temporaryValue79), numericValue10)]
+							numericValue10 = (capturedValue1 * numericValue10 + 43) % 256
 							continue
 						end
 
@@ -78,30 +79,30 @@ local function recovered_proto_p_29(upvalue0, upvalue1, upvalue2, upvalue4, arg)
 					end
 				end
 
-				n9 = str2
+				numericValue9 = stringValue2
 			else
 				local tbl4 = {}
-				local n11 = 1
+				local numericValue11 = 1
 
 				while true do
-					local v79, n12
+					local temporaryValue79, numericValue12
 
-					if not (z_1 <= 0) then
-						if i_1 <= Q_1 then
-							v79 = i_1
-							n12 = v79 - 2
-							tbl4[n12] = upvalue2[bit32.bxor(upvalue0(n9, v79), n10)]
-							n10 = (upvalue1 * n10 + 43) % 256
+					if not (firstLoopDirection <= 0) then
+						if firstLoopIndex <= firstLoopBoundary then
+							temporaryValue79 = firstLoopIndex
+							numericValue12 = temporaryValue79 - 2
+							tbl4[numericValue12] = capturedValue2[bit32.bxor(capturedValue0(numericValue9, temporaryValue79), numericValue10)]
+							numericValue10 = (capturedValue1 * numericValue10 + 43) % 256
 							continue
 						end
 
 						break
 					else
-						if i_1 >= Q_1 then
-							v79 = i_1
-							n12 = v79 - 2
-							tbl4[n12] = upvalue2[bit32.bxor(upvalue0(n9, v79), n10)]
-							n10 = (upvalue1 * n10 + 43) % 256
+						if firstLoopIndex >= firstLoopBoundary then
+							temporaryValue79 = firstLoopIndex
+							numericValue12 = temporaryValue79 - 2
+							tbl4[numericValue12] = capturedValue2[bit32.bxor(capturedValue0(numericValue9, temporaryValue79), numericValue10)]
+							numericValue10 = (capturedValue1 * numericValue10 + 43) % 256
 							continue
 						end
 
@@ -109,56 +110,56 @@ local function recovered_proto_p_29(upvalue0, upvalue1, upvalue2, upvalue4, arg)
 					end
 				end
 
-				local n12 = #tbl4
+				local numericValue12 = #tbl4
 
-				while n12 > 1 do
+				while numericValue12 > 1 do
 					local count = 1
-					local n13 = n12 - 1
+					local numericValue13 = numericValue12 - 1
 
-					while n11 <= n13 do
-						tbl4[count] = tbl4[n11] .. tbl4[n11 + 1]
+					while numericValue11 <= numericValue13 do
+						tbl4[count] = tbl4[numericValue11] .. tbl4[numericValue11 + 1]
 						count += 1
-						n11 += 2
+						numericValue11 += 2
 					end
 
-					if n11 == n12 then
-						tbl4[count] = tbl4[n11]
+					if numericValue11 == numericValue12 then
+						tbl4[count] = tbl4[numericValue11]
 						count += 1
 					end
 
-					n12 = count - 1
+					numericValue12 = count - 1
 				end
 
-				n9 = tbl4[1]
+				numericValue9 = tbl4[1]
 			end
 		end
 	else
-		n9 = not n9
+		numericValue9 = not numericValue9
 	end
 
 	while true do
-		local v79, v80, v81, v82
+		local temporaryValue79, temporaryValue80, temporaryValue81, temporaryValue82
 
-		if not (z_1 <= 0) then
-			if i_1 <= Q_1 then
-				v79 = i_1
-				v80 = arg[v79]
-				v81 = arg[v79 + 1]
-				v82 = arg[v79 + 2]
-				v80[v82][v81] = n9
-				v80[upvalue4[v82]][v81] = nil
+		if not (firstLoopDirection <= 0) then
+			if firstLoopIndex <= firstLoopBoundary then
+				temporaryValue79 = firstLoopIndex
+				temporaryValue80 = argumentValues[temporaryValue79]
+				temporaryValue81 = argumentValues[temporaryValue79 + 1]
+				temporaryValue82 = argumentValues[temporaryValue79 + 2]
+				temporaryValue80[temporaryValue82][temporaryValue81] = numericValue9
+				temporaryValue80[capturedValue4[temporaryValue82]][temporaryValue81] = nil
 				continue
 			end
 
 			break
 		else
-			if i_1 >= Q_1 then
-				v79 = i_1
-				v80 = arg[v79]
-				v81 = arg[v79 + 1]
-				v82 = arg[v79 + 2]
-				v80[v82][v81] = n9
-				v80[upvalue4[v82]][v81] = nil
+			if firstLoopIndex >= firstLoopBoundary then
+				temporaryValue79 = firstLoopIndex
+				temporaryValue80 = argumentValues[temporaryValue79]
+				temporaryValue81 = argumentValues[temporaryValue79 + 1]
+				temporaryValue82 = argumentValues[temporaryValue79 + 2]
+				temporaryValue80[temporaryValue82][temporaryValue81] = numericValue9
+				temporaryValue80[capturedValue4[temporaryValue82]][temporaryValue81] = nil
 				continue
 			end
 
@@ -169,48 +170,48 @@ end
 
 -- captured proto 27 could not be lifted on its own: %d format: a real number is required, not NoneType
 
-local function assignRecoveredValue(upvalue0, upvalue1, upvalue2)
-	upvalue0[upvalue1[107]] = upvalue2
+local function assignCapturedProperty(capturedValue0, capturedValue1, capturedValue2)
+	capturedValue0[capturedValue1[107]] = capturedValue2
 end
 
-local function recovered_proto_p_28(upvalue0, upvalue1, upvalue2, upvalue3, arg, key)
-	local v78 = upvalue0[2]
-	local n9, v79
+local function resolveCapturedReference(capturedValue0, capturedValue1, capturedValue2, capturedValue3, argumentValues, key)
+	local temporaryValue78 = capturedValue0[2]
+	local numericValue9, temporaryValue79
 
 	while true do
-		local v80
+		local temporaryValue80
 
-		if not (z_1 <= 0) then
-			if not (i_1 <= Q_1) then
+		if not (firstLoopDirection <= 0) then
+			if not (firstLoopIndex <= firstLoopBoundary) then
 				break
 			end
-			v80 = i_1
+			temporaryValue80 = firstLoopIndex
 		else
-			if not (i_1 >= Q_1) then
+			if not (firstLoopIndex >= firstLoopBoundary) then
 				break
 			end
-			v80 = i_1
+			temporaryValue80 = firstLoopIndex
 		end
 
-		if v80 > 24 then
-			if v80 < 274 then
-				if not v78 then
+		if temporaryValue80 > 24 then
+			if temporaryValue80 < 274 then
+				if not temporaryValue78 then
 					continue
 				end
 
 				while true do
-					if n9 == 43 then
-						n9 = 14
-						v79 = upvalue0[2]
-						upvalue1[v78] = v79
+					if numericValue9 == 43 then
+						numericValue9 = 14
+						temporaryValue79 = capturedValue0[2]
+						capturedValue1[temporaryValue78] = temporaryValue79
 						continue
 					end
 
-					if n9 ~= 21 then
-						if n9 == 14 then
-							v79 = upvalue2
-							v79(nil)
-							n9 = 21
+					if numericValue9 ~= 21 then
+						if numericValue9 == 14 then
+							temporaryValue79 = capturedValue2
+							temporaryValue79(nil)
+							numericValue9 = 21
 						end
 
 						continue
@@ -219,831 +220,831 @@ local function recovered_proto_p_28(upvalue0, upvalue1, upvalue2, upvalue3, arg,
 					break
 				end
 
-				return v79
+				return temporaryValue79
 			end
 		end
 
-		if not (v80 < 149) then
-			if v80 > 149 then
-				upvalue3()
+		if not (temporaryValue80 < 149) then
+			if temporaryValue80 > 149 then
+				capturedValue3()
 			end
 		else
-			v78 = arg[0][key]
+			temporaryValue78 = argumentValues[0][key]
 		end
 	end
 end
 
-local function recovered_proto_p_25(upvalue0, upvalue1, upvalue2, upvalue3, upvalue4, upvalue7, upvalue8, upvalue9, arg)
-	local state = 1
-	local v78, v79, v80, v81, v82, v83, v84, v85, v86, str2, v87, n9, v88, v89, v90, n10, n11, n12, n13, n14, n15, n16, v91, v92
+local function processRecoveredArguments(capturedValue0, capturedValue1, capturedValue2, capturedValue3, capturedValue4, capturedValue7, capturedValue8, capturedValue9, argumentValues)
+	local controlFlowState = 1
+	local temporaryValue78, temporaryValue79, temporaryValue80, temporaryValue81, temporaryValue82, temporaryValue83, temporaryValue84, temporaryValue85, temporaryValue86, stringValue2, temporaryValue87, numericValue9, temporaryValue88, temporaryValue89, temporaryValue90, numericValue10, numericValue11, numericValue12, numericValue13, numericValue14, numericValue15, numericValue16, temporaryValue91, temporaryValue92
 
 	while true do
-		if state < 46 then
-			if state < 23 then
-				if state < 12 then
-					if state == 1 then
-						v78 = arg
-						v79 = upvalue0(v78, upvalue1[147])
-						v80 = nil
-						v81 = nil
-						v82 = upvalue1[2]
-						v83 = nil
-						state = 2
-					elseif state == 2 then
-						if not (z_1 <= 0) then
-							state = 5
+		if controlFlowState < 46 then
+			if controlFlowState < 23 then
+				if controlFlowState < 12 then
+					if controlFlowState == 1 then
+						temporaryValue78 = argumentValues
+						temporaryValue79 = capturedValue0(temporaryValue78, capturedValue1[147])
+						temporaryValue80 = nil
+						temporaryValue81 = nil
+						temporaryValue82 = capturedValue1[2]
+						temporaryValue83 = nil
+						controlFlowState = 2
+					elseif controlFlowState == 2 then
+						if not (firstLoopDirection <= 0) then
+							controlFlowState = 5
 						else
-							state = 3
+							controlFlowState = 3
 						end
-					elseif state == 3 then
-						if i_1 >= Q_1 then
-							state = 4
+					elseif controlFlowState == 3 then
+						if firstLoopIndex >= firstLoopBoundary then
+							controlFlowState = 4
 						else
-							state = 14
+							controlFlowState = 14
 						end
-					elseif state == 4 then
-						v84 = i_1
-						state = 7
-					elseif state == 5 then
-						if i_1 <= Q_1 then
-							state = 6
+					elseif controlFlowState == 4 then
+						temporaryValue84 = firstLoopIndex
+						controlFlowState = 7
+					elseif controlFlowState == 5 then
+						if firstLoopIndex <= firstLoopBoundary then
+							controlFlowState = 6
 						else
-							state = 14
+							controlFlowState = 14
 						end
-					elseif state == 6 then
-						v84 = i_1
-						state = 7
-					elseif state == 7 then
-						if v84 <= 6 then
-							state = 9
+					elseif controlFlowState == 6 then
+						temporaryValue84 = firstLoopIndex
+						controlFlowState = 7
+					elseif controlFlowState == 7 then
+						if temporaryValue84 <= 6 then
+							controlFlowState = 9
 						else
-							state = 8
+							controlFlowState = 8
 						end
-					elseif state == 8 then
-						if v84 == 66 then
-							state = 90
+					elseif controlFlowState == 8 then
+						if temporaryValue84 == 66 then
+							controlFlowState = 90
 						else
-							state = 88
+							controlFlowState = 88
 						end
-					elseif state == 9 then
-						v80 = upvalue2(v85, ":(%d+)[:\r\n]")()
-						state = 10
-					elseif state == 10 then
-						if not (z_1 <= 0) then
-							state = 13
+					elseif controlFlowState == 9 then
+						temporaryValue80 = capturedValue2(temporaryValue85, ":(%d+)[:\r\n]")()
+						controlFlowState = 10
+					elseif controlFlowState == 10 then
+						if not (firstLoopDirection <= 0) then
+							controlFlowState = 13
 						else
-							state = 11
+							controlFlowState = 11
 						end
-					elseif state == 11 then
-						if i_1 >= Q_1 then
-							state = 12
+					elseif controlFlowState == 11 then
+						if firstLoopIndex >= firstLoopBoundary then
+							controlFlowState = 12
 						else
-							state = 14
+							controlFlowState = 14
 						end
 					end
-				elseif state == 12 then
-					v86 = i_1
-					state = 86
-				elseif state == 13 then
-					if i_1 <= Q_1 then
-						state = 85
+				elseif controlFlowState == 12 then
+					temporaryValue86 = firstLoopIndex
+					controlFlowState = 86
+				elseif controlFlowState == 13 then
+					if firstLoopIndex <= firstLoopBoundary then
+						controlFlowState = 85
 					else
-						state = 14
+						controlFlowState = 14
 					end
-				elseif state == 14 then
-					if not v82 then
-						state = 15
+				elseif controlFlowState == 14 then
+					if not temporaryValue82 then
+						controlFlowState = 15
 					else
-						state = 16
+						controlFlowState = 16
 					end
-				elseif state == 15 then
-					upvalue4()
-					state = 16
-				elseif state == 16 then
-					str2 = string.sub(v78, v81 + 1, v82 - 1)
-					v87 = upvalue1[2]
-					n9 = 70
-					state = 17
-				elseif state == 17 then
-					if not (z_1 <= 0) then
-						state = 20
+				elseif controlFlowState == 15 then
+					capturedValue4()
+					controlFlowState = 16
+				elseif controlFlowState == 16 then
+					stringValue2 = string.sub(temporaryValue78, temporaryValue81 + 1, temporaryValue82 - 1)
+					temporaryValue87 = capturedValue1[2]
+					numericValue9 = 70
+					controlFlowState = 17
+				elseif controlFlowState == 17 then
+					if not (firstLoopDirection <= 0) then
+						controlFlowState = 20
 					else
-						state = 18
+						controlFlowState = 18
 					end
-				elseif state == 18 then
-					if i_1 >= Q_1 then
-						state = 19
+				elseif controlFlowState == 18 then
+					if firstLoopIndex >= firstLoopBoundary then
+						controlFlowState = 19
 					else
-						state = 21
+						controlFlowState = 21
 					end
-				elseif state == 19 then
-					v88 = i_1
-					state = 23
-				elseif state == 20 then
-					if i_1 <= Q_1 then
-						state = 22
+				elseif controlFlowState == 19 then
+					temporaryValue88 = firstLoopIndex
+					controlFlowState = 23
+				elseif controlFlowState == 20 then
+					if firstLoopIndex <= firstLoopBoundary then
+						controlFlowState = 22
 					else
-						state = 21
+						controlFlowState = 21
 					end
-				elseif state == 21 then
-					if not v79 then
-						state = 45
+				elseif controlFlowState == 21 then
+					if not temporaryValue79 then
+						controlFlowState = 45
 					else
-						state = 46
+						controlFlowState = 46
 					end
-				elseif state == 22 then
-					v88 = i_1
-					state = 23
+				elseif controlFlowState == 22 then
+					temporaryValue88 = firstLoopIndex
+					controlFlowState = 23
 				end
-			elseif state < 34 then
-				if state == 23 then
-					if v88 ~= 154 then
-						state = 24
+			elseif controlFlowState < 34 then
+				if controlFlowState == 23 then
+					if temporaryValue88 ~= 154 then
+						controlFlowState = 24
 					else
-						state = 83
+						controlFlowState = 83
 					end
-				elseif state == 24 then
-					if v88 ~= 70 then
-						state = 17
+				elseif controlFlowState == 24 then
+					if temporaryValue88 ~= 70 then
+						controlFlowState = 17
 					else
-						state = 25
+						controlFlowState = 25
 					end
-				elseif state == 25 then
-					v89 = upvalue8
-					v87 = upvalue7(v89(v78, v81 + 1, v82 - 1))
-					state = 26
-				elseif state == 26 then
-					if not (z_1 <= 0) then
-						state = 29
+				elseif controlFlowState == 25 then
+					temporaryValue89 = capturedValue8
+					temporaryValue87 = capturedValue7(temporaryValue89(temporaryValue78, temporaryValue81 + 1, temporaryValue82 - 1))
+					controlFlowState = 26
+				elseif controlFlowState == 26 then
+					if not (firstLoopDirection <= 0) then
+						controlFlowState = 29
 					else
-						state = 27
+						controlFlowState = 27
 					end
-				elseif state == 27 then
-					if i_1 >= Q_1 then
-						state = 28
+				elseif controlFlowState == 27 then
+					if firstLoopIndex >= firstLoopBoundary then
+						controlFlowState = 28
 					else
-						state = 30
+						controlFlowState = 30
 					end
-				elseif state == 28 then
-					v90 = i_1
-					state = 82
-				elseif state == 29 then
-					if i_1 <= Q_1 then
-						state = 81
+				elseif controlFlowState == 28 then
+					temporaryValue90 = firstLoopIndex
+					controlFlowState = 82
+				elseif controlFlowState == 29 then
+					if firstLoopIndex <= firstLoopBoundary then
+						controlFlowState = 81
 					else
-						state = 30
+						controlFlowState = 30
 					end
-				elseif state == 30 then
-					if not v79 then
-						state = 45
+				elseif controlFlowState == 30 then
+					if not temporaryValue79 then
+						controlFlowState = 45
 					else
-						state = 31
+						controlFlowState = 31
 					end
-				elseif state == 31 then
-					if not v80 then
-						state = 32
+				elseif controlFlowState == 31 then
+					if not temporaryValue80 then
+						controlFlowState = 32
 					else
-						state = 33
+						controlFlowState = 33
 					end
-				elseif state == 32 then
-					upvalue4()
-					state = 33
-				elseif state == 33 then
-					if not str2 then
-						state = 34
+				elseif controlFlowState == 32 then
+					capturedValue4()
+					controlFlowState = 33
+				elseif controlFlowState == 33 then
+					if not stringValue2 then
+						controlFlowState = 34
 					else
-						state = 35
+						controlFlowState = 35
 					end
 				end
-			elseif state == 34 then
-				upvalue4()
-				state = 35
-			elseif state == 35 then
-				if not v87 then
-					state = 36
+			elseif controlFlowState == 34 then
+				capturedValue4()
+				controlFlowState = 35
+			elseif controlFlowState == 35 then
+				if not temporaryValue87 then
+					controlFlowState = 36
 				else
-					state = 37
+					controlFlowState = 37
 				end
-			elseif state == 36 then
-				upvalue4()
-				state = 37
-			elseif state == 37 then
-				n10 = v80 + 0
-				n11 = v79 + 0
-				n12 = str2 + 0
-				n13 = nil
-				n14 = 6
-				state = 38
-			elseif state == 38 then
-				if not (n14 > 40) then
-					state = 41
+			elseif controlFlowState == 36 then
+				capturedValue4()
+				controlFlowState = 37
+			elseif controlFlowState == 37 then
+				numericValue10 = temporaryValue80 + 0
+				numericValue11 = temporaryValue79 + 0
+				numericValue12 = stringValue2 + 0
+				numericValue13 = nil
+				numericValue14 = 6
+				controlFlowState = 38
+			elseif controlFlowState == 38 then
+				if not (numericValue14 > 40) then
+					controlFlowState = 41
 				else
-					state = 39
+					controlFlowState = 39
 				end
-			elseif state == 39 then
-				n14 = 40
+			elseif controlFlowState == 39 then
+				numericValue14 = 40
 
-				if not v83 then
-					state = 40
+				if not temporaryValue83 then
+					controlFlowState = 40
 				else
-					state = 38
+					controlFlowState = 38
 				end
-			elseif state == 40 then
-				upvalue4()
-				state = 38
-			elseif state == 41 then
-				if not (n14 < 40) then
-					state = 43
+			elseif controlFlowState == 40 then
+				capturedValue4()
+				controlFlowState = 38
+			elseif controlFlowState == 41 then
+				if not (numericValue14 < 40) then
+					controlFlowState = 43
 				else
-					state = 42
+					controlFlowState = 42
 				end
-			elseif state == 42 then
-				n13 = v87 + 0
-				n14 = 45
-				state = 38
-			elseif state == 43 then
-				if not (n14 < 45) then
-					state = 38
+			elseif controlFlowState == 42 then
+				numericValue13 = temporaryValue87 + 0
+				numericValue14 = 45
+				controlFlowState = 38
+			elseif controlFlowState == 43 then
+				if not (numericValue14 < 45) then
+					controlFlowState = 38
 				else
-					state = 44
+					controlFlowState = 44
 				end
-			elseif state == 44 then
-				if not (n14 > 6) then
-					state = 38
+			elseif controlFlowState == 44 then
+				if not (numericValue14 > 6) then
+					controlFlowState = 38
 				else
-					state = 60
+					controlFlowState = 60
 				end
-			elseif state == 45 then
-				n9()
-				state = 46
+			elseif controlFlowState == 45 then
+				numericValue9()
+				controlFlowState = 46
 			end
-		elseif state < 68 then
-			if state < 57 then
-				if state == 46 then
-					if not v80 then
-						state = 47
+		elseif controlFlowState < 68 then
+			if controlFlowState < 57 then
+				if controlFlowState == 46 then
+					if not temporaryValue80 then
+						controlFlowState = 47
 					else
-						state = 48
+						controlFlowState = 48
 					end
-				elseif state == 47 then
-					upvalue4()
-					state = 48
-				elseif state == 48 then
-					if not str2 then
-						state = 49
+				elseif controlFlowState == 47 then
+					capturedValue4()
+					controlFlowState = 48
+				elseif controlFlowState == 48 then
+					if not stringValue2 then
+						controlFlowState = 49
 					else
-						state = 50
+						controlFlowState = 50
 					end
-				elseif state == 49 then
-					upvalue4()
-					state = 50
-				elseif state == 50 then
-					if not v87 then
-						state = 51
+				elseif controlFlowState == 49 then
+					capturedValue4()
+					controlFlowState = 50
+				elseif controlFlowState == 50 then
+					if not temporaryValue87 then
+						controlFlowState = 51
 					else
-						state = 52
+						controlFlowState = 52
 					end
-				elseif state == 51 then
-					upvalue4()
-					state = 52
-				elseif state == 52 then
-					n10 = v80 + 0
-					n11 = v79 + 0
-					n12 = str2 + 0
-					n13 = nil
-					n15 = 6
-					state = 53
-				elseif state == 53 then
-					if not (n15 > 40) then
-						state = 56
+				elseif controlFlowState == 51 then
+					capturedValue4()
+					controlFlowState = 52
+				elseif controlFlowState == 52 then
+					numericValue10 = temporaryValue80 + 0
+					numericValue11 = temporaryValue79 + 0
+					numericValue12 = stringValue2 + 0
+					numericValue13 = nil
+					numericValue15 = 6
+					controlFlowState = 53
+				elseif controlFlowState == 53 then
+					if not (numericValue15 > 40) then
+						controlFlowState = 56
 					else
-						state = 54
+						controlFlowState = 54
 					end
-				elseif state == 54 then
-					n15 = 40
+				elseif controlFlowState == 54 then
+					numericValue15 = 40
 
-					if not v83 then
-						state = 55
+					if not temporaryValue83 then
+						controlFlowState = 55
 					else
-						state = 53
+						controlFlowState = 53
 					end
-				elseif state == 55 then
-					upvalue4()
-					state = 60
-				elseif state == 56 then
-					if not (n15 < 40) then
-						state = 58
+				elseif controlFlowState == 55 then
+					capturedValue4()
+					controlFlowState = 60
+				elseif controlFlowState == 56 then
+					if not (numericValue15 < 40) then
+						controlFlowState = 58
 					else
-						state = 57
+						controlFlowState = 57
 					end
 				end
-			elseif state == 57 then
-				n13 = v87 + 0
-				n15 = 45
-				state = 53
-			elseif state == 58 then
-				if not (n15 < 45) then
-					state = 53
+			elseif controlFlowState == 57 then
+				numericValue13 = temporaryValue87 + 0
+				numericValue15 = 45
+				controlFlowState = 53
+			elseif controlFlowState == 58 then
+				if not (numericValue15 < 45) then
+					controlFlowState = 53
 				else
-					state = 59
+					controlFlowState = 59
 				end
-			elseif state == 59 then
-				if not (n15 > 6) then
-					state = 53
+			elseif controlFlowState == 59 then
+				if not (numericValue15 > 6) then
+					controlFlowState = 53
 				else
-					state = 60
+					controlFlowState = 60
 				end
-			elseif state == 60 then
-				upvalue9(v79, v80)
-				upvalue9(v80, str2)
-				n16 = upvalue1[2]
-				state = 61
-			elseif state == 61 then
-				if not (z_1 <= 0) then
-					state = 64
+			elseif controlFlowState == 60 then
+				capturedValue9(temporaryValue79, temporaryValue80)
+				capturedValue9(temporaryValue80, stringValue2)
+				numericValue16 = capturedValue1[2]
+				controlFlowState = 61
+			elseif controlFlowState == 61 then
+				if not (firstLoopDirection <= 0) then
+					controlFlowState = 64
 				else
-					state = 62
+					controlFlowState = 62
 				end
-			elseif state == 62 then
-				if i_1 >= Q_1 then
-					state = 63
+			elseif controlFlowState == 62 then
+				if firstLoopIndex >= firstLoopBoundary then
+					controlFlowState = 63
 				else
-					state = 65
+					controlFlowState = 65
 				end
-			elseif state == 63 then
-				v91 = i_1
-				state = 67
-			elseif state == 64 then
-				if i_1 <= Q_1 then
-					state = 66
+			elseif controlFlowState == 63 then
+				temporaryValue91 = firstLoopIndex
+				controlFlowState = 67
+			elseif controlFlowState == 64 then
+				if firstLoopIndex <= firstLoopBoundary then
+					controlFlowState = 66
 				else
-					state = 65
+					controlFlowState = 65
 				end
-			elseif state == 65 then
+			elseif controlFlowState == 65 then
 				return
-			elseif state == 66 then
-				v91 = i_1
-				state = 67
-			elseif state == 67 then
-				if v91 ~= 46 then
-					state = 69
+			elseif controlFlowState == 66 then
+				temporaryValue91 = firstLoopIndex
+				controlFlowState = 67
+			elseif controlFlowState == 67 then
+				if temporaryValue91 ~= 46 then
+					controlFlowState = 69
 				else
-					state = 68
+					controlFlowState = 68
 				end
 			end
-		elseif state < 79 then
-			if state == 68 then
-				v92 = str2
-				upvalue9(v92, v87)
-				state = 61
-			elseif state == 69 then
-				if v91 ~= 96 then
-					state = 71
+		elseif controlFlowState < 79 then
+			if controlFlowState == 68 then
+				temporaryValue92 = stringValue2
+				capturedValue9(temporaryValue92, temporaryValue87)
+				controlFlowState = 61
+			elseif controlFlowState == 69 then
+				if temporaryValue91 ~= 96 then
+					controlFlowState = 71
 				else
-					state = 70
+					controlFlowState = 70
 				end
-			elseif state == 70 then
-				v92 = n11
-				upvalue9(v92, n10)
-				state = 61
-			elseif state == 71 then
-				if v91 ~= 146 then
-					state = 73
+			elseif controlFlowState == 70 then
+				temporaryValue92 = numericValue11
+				capturedValue9(temporaryValue92, numericValue10)
+				controlFlowState = 61
+			elseif controlFlowState == 71 then
+				if temporaryValue91 ~= 146 then
+					controlFlowState = 73
 				else
-					state = 72
+					controlFlowState = 72
 				end
-			elseif state == 72 then
-				upvalue9(v92, n13)
-				v92 = n13
-				upvalue9(v92, n16)
-				state = 61
-			elseif state == 73 then
-				if v91 ~= 71 then
-					state = 75
+			elseif controlFlowState == 72 then
+				capturedValue9(temporaryValue92, numericValue13)
+				temporaryValue92 = numericValue13
+				capturedValue9(temporaryValue92, numericValue16)
+				controlFlowState = 61
+			elseif controlFlowState == 73 then
+				if temporaryValue91 ~= 71 then
+					controlFlowState = 75
 				else
-					state = 74
+					controlFlowState = 74
 				end
-			elseif state == 74 then
-				v92 = v87
-				upvalue9(v92, v83)
-				state = 61
-			elseif state == 75 then
-				if v91 ~= 121 then
-					state = 77
+			elseif controlFlowState == 74 then
+				temporaryValue92 = temporaryValue87
+				capturedValue9(temporaryValue92, temporaryValue83)
+				controlFlowState = 61
+			elseif controlFlowState == 75 then
+				if temporaryValue91 ~= 121 then
+					controlFlowState = 77
 				else
-					state = 76
+					controlFlowState = 76
 				end
-			elseif state == 76 then
-				v92 = n10
-				upvalue9(v92, n12)
-				state = 61
-			elseif state == 77 then
-				if v91 ~= 21 then
-					state = 79
+			elseif controlFlowState == 76 then
+				temporaryValue92 = numericValue10
+				capturedValue9(temporaryValue92, numericValue12)
+				controlFlowState = 61
+			elseif controlFlowState == 77 then
+				if temporaryValue91 ~= 21 then
+					controlFlowState = 79
 				else
-					state = 78
+					controlFlowState = 78
 				end
-			elseif state == 78 then
-				n16 = v83 + 0
-				state = 61
+			elseif controlFlowState == 78 then
+				numericValue16 = temporaryValue83 + 0
+				controlFlowState = 61
 			end
-		elseif state == 79 then
-			if v91 ~= 171 then
-				state = 61
+		elseif controlFlowState == 79 then
+			if temporaryValue91 ~= 171 then
+				controlFlowState = 61
 			else
-				state = 80
+				controlFlowState = 80
 			end
-		elseif state == 80 then
-			return n11
-		elseif state == 81 then
-			v90 = i_1
-			state = 82
-		elseif state == 82 then
-			if v90 ~= 154 then
-				state = 84
+		elseif controlFlowState == 80 then
+			return numericValue11
+		elseif controlFlowState == 81 then
+			temporaryValue90 = firstLoopIndex
+			controlFlowState = 82
+		elseif controlFlowState == 82 then
+			if temporaryValue90 ~= 154 then
+				controlFlowState = 84
 			else
-				state = 83
+				controlFlowState = 83
 			end
-		elseif state == 83 then
-			string.gsub(v89, upvalue1[147], function(arg2)
-				v83 = arg2
+		elseif controlFlowState == 83 then
+			string.gsub(temporaryValue89, capturedValue1[147], function(secondArgument)
+				temporaryValue83 = secondArgument
 			end)
 
-			state = 17
-		elseif state == 84 then
-			if v90 ~= 70 then
-				state = 26
+			controlFlowState = 17
+		elseif controlFlowState == 84 then
+			if temporaryValue90 ~= 70 then
+				controlFlowState = 26
 			else
-				state = 25
+				controlFlowState = 25
 			end
-		elseif state == 85 then
-			v86 = i_1
-			state = 86
-		elseif state == 86 then
-			if v86 <= 6 then
-				state = 9
+		elseif controlFlowState == 85 then
+			temporaryValue86 = firstLoopIndex
+			controlFlowState = 86
+		elseif controlFlowState == 86 then
+			if temporaryValue86 <= 6 then
+				controlFlowState = 9
 			else
-				state = 87
+				controlFlowState = 87
 			end
-		elseif state == 87 then
-			if v86 == 66 then
-				state = 89
+		elseif controlFlowState == 87 then
+			if temporaryValue86 == 66 then
+				controlFlowState = 89
 			else
-				state = 88
+				controlFlowState = 88
 			end
-		elseif state == 88 then
-			v81, v85 = upvalue3(v78, upvalue1[147])
-			v82 = v85
-			v83 = upvalue1[2]
-			state = 10
-		elseif state == 89 then
-			if not v81 then
-				state = 90
+		elseif controlFlowState == 88 then
+			temporaryValue81, temporaryValue85 = capturedValue3(temporaryValue78, capturedValue1[147])
+			temporaryValue82 = temporaryValue85
+			temporaryValue83 = capturedValue1[2]
+			controlFlowState = 10
+		elseif controlFlowState == 89 then
+			if not temporaryValue81 then
+				controlFlowState = 90
 			else
-				state = 10
+				controlFlowState = 10
 			end
-		elseif state == 90 then
-			upvalue4()
-			state = 2
+		elseif controlFlowState == 90 then
+			capturedValue4()
+			controlFlowState = 2
 		end
 	end
 end
 
-local function recovered_proto_p_23(upvalue0, upvalue1, upvalue10, upvalue3, upvalue4, upvalue5, upvalue6, upvalue7, upvalue8, upvalue9, arg, arg2)
-	local state = 1
-	local v78, v79, v80, v81, v82, v83, v84, v85, str2, v86, v87, n9, v88, v89, v90, v91, connection, v92, v93, v94, v95
+local function connectRecoveredInstanceEvents(capturedValue0, capturedValue1, capturedValue10, capturedValue3, capturedValue4, capturedValue5, capturedValue6, capturedValue7, capturedValue8, capturedValue9, argumentValues, secondArgument)
+	local controlFlowState = 1
+	local temporaryValue78, temporaryValue79, temporaryValue80, temporaryValue81, temporaryValue82, temporaryValue83, temporaryValue84, temporaryValue85, stringValue2, temporaryValue86, temporaryValue87, numericValue9, temporaryValue88, temporaryValue89, temporaryValue90, temporaryValue91, eventConnection, temporaryValue92, temporaryValue93, temporaryValue94, temporaryValue95
 
 	while true do
-		if state < 32 then
-			if state < 16 then
-				if state == 1 then
-					v78 = arg
-					v79 = arg2
-					local v96 = upvalue0
-					local v97 = upvalue1[112]
-					local kind = type(v78)
-					v96(v97, kind)
-					local v98 = upvalue0
-					local v99 = upvalue3(v78)
-					v98("Instance", v99)
-					v80 = upvalue1[2]
-					v81 = nil
-					state = 2
-				elseif state == 2 then
-					if not (z_1 <= 0) then
-						state = 5
+		if controlFlowState < 32 then
+			if controlFlowState < 16 then
+				if controlFlowState == 1 then
+					temporaryValue78 = argumentValues
+					temporaryValue79 = secondArgument
+					local temporaryValue96 = capturedValue0
+					local temporaryValue97 = capturedValue1[112]
+					local kind = type(temporaryValue78)
+					temporaryValue96(temporaryValue97, kind)
+					local temporaryValue98 = capturedValue0
+					local temporaryValue99 = capturedValue3(temporaryValue78)
+					temporaryValue98("Instance", temporaryValue99)
+					temporaryValue80 = capturedValue1[2]
+					temporaryValue81 = nil
+					controlFlowState = 2
+				elseif controlFlowState == 2 then
+					if not (firstLoopDirection <= 0) then
+						controlFlowState = 5
 					else
-						state = 3
+						controlFlowState = 3
 					end
-				elseif state == 3 then
-					if i_1 >= Q_1 then
-						state = 4
+				elseif controlFlowState == 3 then
+					if firstLoopIndex >= firstLoopBoundary then
+						controlFlowState = 4
 					else
-						state = 6
+						controlFlowState = 6
 					end
-				elseif state == 4 then
-					v82 = i_1
-					state = 60
-				elseif state == 5 then
-					if i_1 <= Q_1 then
-						state = 59
+				elseif controlFlowState == 4 then
+					temporaryValue82 = firstLoopIndex
+					controlFlowState = 60
+				elseif controlFlowState == 5 then
+					if firstLoopIndex <= firstLoopBoundary then
+						controlFlowState = 59
 					else
-						state = 6
+						controlFlowState = 6
 					end
-				elseif state == 6 then
-					if not upvalue4(v80) then
-						state = 8
+				elseif controlFlowState == 6 then
+					if not capturedValue4(temporaryValue80) then
+						controlFlowState = 8
 					else
-						state = 7
+						controlFlowState = 7
 					end
-				elseif state == 7 then
-					upvalue0(v80, v81)
-					state = 8
-				elseif state == 8 then
-					v83 = nil
-					v84 = upvalue1[2]
-					state = 9
-				elseif state == 9 then
-					if not (z_1 <= 0) then
-						state = 12
+				elseif controlFlowState == 7 then
+					capturedValue0(temporaryValue80, temporaryValue81)
+					controlFlowState = 8
+				elseif controlFlowState == 8 then
+					temporaryValue83 = nil
+					temporaryValue84 = capturedValue1[2]
+					controlFlowState = 9
+				elseif controlFlowState == 9 then
+					if not (firstLoopDirection <= 0) then
+						controlFlowState = 12
 					else
-						state = 10
+						controlFlowState = 10
 					end
-				elseif state == 10 then
-					if i_1 >= Q_1 then
-						state = 11
+				elseif controlFlowState == 10 then
+					if firstLoopIndex >= firstLoopBoundary then
+						controlFlowState = 11
 					else
-						state = 15
+						controlFlowState = 15
 					end
-				elseif state == 11 then
-					v85 = i_1
-					state = 14
-				elseif state == 12 then
-					if i_1 <= Q_1 then
-						state = 13
+				elseif controlFlowState == 11 then
+					temporaryValue85 = firstLoopIndex
+					controlFlowState = 14
+				elseif controlFlowState == 12 then
+					if firstLoopIndex <= firstLoopBoundary then
+						controlFlowState = 13
 					else
-						state = 15
+						controlFlowState = 15
 					end
-				elseif state == 13 then
-					v85 = i_1
-					state = 14
-				elseif state == 14 then
-					if v85 == 70 then
-						state = 58
+				elseif controlFlowState == 13 then
+					temporaryValue85 = firstLoopIndex
+					controlFlowState = 14
+				elseif controlFlowState == 14 then
+					if temporaryValue85 == 70 then
+						controlFlowState = 58
 					else
-						state = 15
+						controlFlowState = 15
 					end
-				elseif state == 15 then
-					local v96 = upvalue0
-					local v97 = upvalue1[114]
-					local kind = type(v83)
-					v96(v97, kind)
-					upvalue0(v83, v84)
-					upvalue0(#v83, #v84)
-					upvalue0(upvalue5(v78), v83)
-					upvalue0(v79, v78[upvalue1[115]])
-					str2 = upvalue1[2]
-					v86 = upvalue1[2]
-					v87 = upvalue1[2]
-					n9 = 45
-					state = 16
+				elseif controlFlowState == 15 then
+					local temporaryValue96 = capturedValue0
+					local temporaryValue97 = capturedValue1[114]
+					local kind = type(temporaryValue83)
+					temporaryValue96(temporaryValue97, kind)
+					capturedValue0(temporaryValue83, temporaryValue84)
+					capturedValue0(#temporaryValue83, #temporaryValue84)
+					capturedValue0(capturedValue5(temporaryValue78), temporaryValue83)
+					capturedValue0(temporaryValue79, temporaryValue78[capturedValue1[115]])
+					stringValue2 = capturedValue1[2]
+					temporaryValue86 = capturedValue1[2]
+					temporaryValue87 = capturedValue1[2]
+					numericValue9 = 45
+					controlFlowState = 16
 				end
-			elseif state == 16 then
-				if n9 ~= 103 then
-					state = 18
+			elseif controlFlowState == 16 then
+				if numericValue9 ~= 103 then
+					controlFlowState = 18
 				else
-					state = 17
+					controlFlowState = 17
 				end
-			elseif state == 17 then
-				v87 = v78[str2]
-				upvalue6(v86, v87)
-				state = 19
-			elseif state == 18 then
-				if n9 ~= 26 then
-					state = 54
+			elseif controlFlowState == 17 then
+				temporaryValue87 = temporaryValue78[stringValue2]
+				capturedValue6(temporaryValue86, temporaryValue87)
+				controlFlowState = 19
+			elseif controlFlowState == 18 then
+				if numericValue9 ~= 26 then
+					controlFlowState = 54
 				else
-					state = 19
+					controlFlowState = 19
 				end
-			elseif state == 19 then
-				upvalue7(v86 == v87)
-				v88 = v86[upvalue1[116]]
-				v89 = upvalue1[2]
-				state = 20
-			elseif state == 20 then
-				if not (z_1 <= 0) then
-					state = 23
+			elseif controlFlowState == 19 then
+				capturedValue7(temporaryValue86 == temporaryValue87)
+				temporaryValue88 = temporaryValue86[capturedValue1[116]]
+				temporaryValue89 = capturedValue1[2]
+				controlFlowState = 20
+			elseif controlFlowState == 20 then
+				if not (firstLoopDirection <= 0) then
+					controlFlowState = 23
 				else
-					state = 21
+					controlFlowState = 21
 				end
-			elseif state == 21 then
-				if i_1 >= Q_1 then
-					state = 22
+			elseif controlFlowState == 21 then
+				if firstLoopIndex >= firstLoopBoundary then
+					controlFlowState = 22
 				else
-					state = 24
+					controlFlowState = 24
 				end
-			elseif state == 22 then
-				v90 = i_1
-				state = 26
-			elseif state == 23 then
-				if i_1 <= Q_1 then
-					state = 25
+			elseif controlFlowState == 22 then
+				temporaryValue90 = firstLoopIndex
+				controlFlowState = 26
+			elseif controlFlowState == 23 then
+				if firstLoopIndex <= firstLoopBoundary then
+					controlFlowState = 25
 				else
-					state = 24
+					controlFlowState = 24
 				end
-			elseif state == 24 then
-				str2(upvalue1[120], getmetatable(v78))
+			elseif controlFlowState == 24 then
+				stringValue2(capturedValue1[120], getmetatable(temporaryValue78))
 				return
-			elseif state == 25 then
-				v90 = i_1
-				state = 26
-			elseif state == 26 then
-				if v90 ~= 120 then
-					state = 28
+			elseif controlFlowState == 25 then
+				temporaryValue90 = firstLoopIndex
+				controlFlowState = 26
+			elseif controlFlowState == 26 then
+				if temporaryValue90 ~= 120 then
+					controlFlowState = 28
 				else
-					state = 27
+					controlFlowState = 27
 				end
-			elseif state == 27 then
-				v91 = upvalue8
-				v91(v88, upvalue1[116])
-				state = 20
-			elseif state == 28 then
-				if v90 ~= 214 then
-					state = 30
+			elseif controlFlowState == 27 then
+				temporaryValue91 = capturedValue8
+				temporaryValue91(temporaryValue88, capturedValue1[116])
+				controlFlowState = 20
+			elseif controlFlowState == 28 then
+				if temporaryValue90 ~= 214 then
+					controlFlowState = 30
 				else
-					state = 29
+					controlFlowState = 29
 				end
-			elseif state == 29 then
-				v91 = upvalue8
-				v91(v89, upvalue1[116])
-				state = 20
-			elseif state == 30 then
-				if v90 ~= 308 then
-					state = 52
+			elseif controlFlowState == 29 then
+				temporaryValue91 = capturedValue8
+				temporaryValue91(temporaryValue89, capturedValue1[116])
+				controlFlowState = 20
+			elseif controlFlowState == 30 then
+				if temporaryValue90 ~= 308 then
+					controlFlowState = 52
 				else
-					state = 31
+					controlFlowState = 31
 				end
-			elseif state == 31 then
-				v91 = upvalue6
-				v91(v88, v89)
-				v91 = upvalue1[23]
+			elseif controlFlowState == 31 then
+				temporaryValue91 = capturedValue6
+				temporaryValue91(temporaryValue88, temporaryValue89)
+				temporaryValue91 = capturedValue1[23]
 
-				connection = upvalue1[117]:Connect(function()
-					v91 = upvalue1[24]
+				eventConnection = capturedValue1[117]:Connect(function()
+					temporaryValue91 = capturedValue1[24]
 				end)
 
-				state = 32
+				controlFlowState = 32
 			end
-		elseif state < 48 then
-			if state == 32 then
-				if not (z_2 <= 0) then
-					state = 35
+		elseif controlFlowState < 48 then
+			if controlFlowState == 32 then
+				if not (secondLoopDirection <= 0) then
+					controlFlowState = 35
 				else
-					state = 33
+					controlFlowState = 33
 				end
-			elseif state == 33 then
-				if i_2 >= Q_2 then
-					state = 34
+			elseif controlFlowState == 33 then
+				if secondLoopIndex >= secondLoopBoundary then
+					controlFlowState = 34
 				else
-					state = 41
+					controlFlowState = 41
 				end
-			elseif state == 34 then
-				v92 = i_2
-				state = 37
-			elseif state == 35 then
-				if i_2 <= Q_2 then
-					state = 36
+			elseif controlFlowState == 34 then
+				temporaryValue92 = secondLoopIndex
+				controlFlowState = 37
+			elseif controlFlowState == 35 then
+				if secondLoopIndex <= secondLoopBoundary then
+					controlFlowState = 36
 				else
-					state = 41
+					controlFlowState = 41
 				end
-			elseif state == 36 then
-				v92 = i_2
-				state = 37
-			elseif state == 37 then
-				if not (v92 < 170) then
-					state = 39
+			elseif controlFlowState == 36 then
+				temporaryValue92 = secondLoopIndex
+				controlFlowState = 37
+			elseif controlFlowState == 37 then
+				if not (temporaryValue92 < 170) then
+					controlFlowState = 39
 				else
-					state = 38
+					controlFlowState = 38
 				end
-			elseif state == 38 then
-				v93 = v91
-				upvalue9(v93)
-				state = 32
-			elseif state == 39 then
-				if not (v92 > 111) then
-					state = 32
+			elseif controlFlowState == 38 then
+				temporaryValue93 = temporaryValue91
+				capturedValue9(temporaryValue93)
+				controlFlowState = 32
+			elseif controlFlowState == 39 then
+				if not (temporaryValue92 > 111) then
+					controlFlowState = 32
 				else
-					state = 40
+					controlFlowState = 40
 				end
-			elseif state == 40 then
-				upvalue7(v93)
-				state = 41
-			elseif state == 41 then
-				v94 = upvalue1[2]
-				state = 42
-			elseif state == 42 then
-				if not (z_2 <= 0) then
-					state = 45
+			elseif controlFlowState == 40 then
+				capturedValue7(temporaryValue93)
+				controlFlowState = 41
+			elseif controlFlowState == 41 then
+				temporaryValue94 = capturedValue1[2]
+				controlFlowState = 42
+			elseif controlFlowState == 42 then
+				if not (secondLoopDirection <= 0) then
+					controlFlowState = 45
 				else
-					state = 43
+					controlFlowState = 43
 				end
-			elseif state == 43 then
-				if i_2 >= Q_2 then
-					state = 44
+			elseif controlFlowState == 43 then
+				if secondLoopIndex >= secondLoopBoundary then
+					controlFlowState = 44
 				else
-					state = 51
+					controlFlowState = 51
 				end
-			elseif state == 44 then
-				v95 = i_2
-				state = 47
-			elseif state == 45 then
-				if i_2 <= Q_2 then
-					state = 46
+			elseif controlFlowState == 44 then
+				temporaryValue95 = secondLoopIndex
+				controlFlowState = 47
+			elseif controlFlowState == 45 then
+				if secondLoopIndex <= secondLoopBoundary then
+					controlFlowState = 46
 				else
-					state = 51
+					controlFlowState = 51
 				end
-			elseif state == 46 then
-				v95 = i_2
-				state = 47
-			elseif state == 47 then
-				if v95 ~= 34 then
-					state = 49
+			elseif controlFlowState == 46 then
+				temporaryValue95 = secondLoopIndex
+				controlFlowState = 47
+			elseif controlFlowState == 47 then
+				if temporaryValue95 ~= 34 then
+					controlFlowState = 49
 				else
-					state = 48
+					controlFlowState = 48
 				end
 			end
-		elseif state == 48 then
-			v94 = connection[upvalue1[118]]
-			v93 = upvalue8
-			v93(v94, upvalue1[118])
-			state = 42
-		elseif state == 49 then
-			if v95 ~= 102 then
-				state = 42
+		elseif controlFlowState == 48 then
+			temporaryValue94 = eventConnection[capturedValue1[118]]
+			temporaryValue93 = capturedValue8
+			temporaryValue93(temporaryValue94, capturedValue1[118])
+			controlFlowState = 42
+		elseif controlFlowState == 49 then
+			if temporaryValue95 ~= 102 then
+				controlFlowState = 42
 			else
-				state = 50
+				controlFlowState = 50
 			end
-		elseif state == 50 then
-			v93 = upvalue10
-			v93(v94, upvalue1[2])
-			state = 51
-		elseif state == 51 then
-			v94(connection)
-			upvalue9(connection[upvalue1[119]])
-			state = 20
-		elseif state == 52 then
-			if v90 ~= 26 then
-				state = 20
+		elseif controlFlowState == 50 then
+			temporaryValue93 = capturedValue10
+			temporaryValue93(temporaryValue94, capturedValue1[2])
+			controlFlowState = 51
+		elseif controlFlowState == 51 then
+			temporaryValue94(eventConnection)
+			capturedValue9(eventConnection[capturedValue1[119]])
+			controlFlowState = 20
+		elseif controlFlowState == 52 then
+			if temporaryValue90 ~= 26 then
+				controlFlowState = 20
 			else
-				state = 53
+				controlFlowState = 53
 			end
-		elseif state == 53 then
-			v91 = upvalue1[116]
-			v89 = v86[v91]
-			state = 20
-		elseif state == 54 then
-			if n9 ~= 40 then
-				state = 56
+		elseif controlFlowState == 53 then
+			temporaryValue91 = capturedValue1[116]
+			temporaryValue89 = temporaryValue86[temporaryValue91]
+			controlFlowState = 20
+		elseif controlFlowState == 54 then
+			if numericValue9 ~= 40 then
+				controlFlowState = 56
 			else
-				state = 55
+				controlFlowState = 55
 			end
-		elseif state == 55 then
-			n9 = 103
-			v86 = v78[str2]
-			state = 16
-		elseif state == 56 then
-			if n9 ~= 45 then
-				state = 16
+		elseif controlFlowState == 55 then
+			numericValue9 = 103
+			temporaryValue86 = temporaryValue78[stringValue2]
+			controlFlowState = 16
+		elseif controlFlowState == 56 then
+			if numericValue9 ~= 45 then
+				controlFlowState = 16
 			else
-				state = 57
+				controlFlowState = 57
 			end
-		elseif state == 57 then
-			n9 = 40
-			str2 = "Destroying"
-			state = 16
-		elseif state == 58 then
-			v83 = v78[upvalue1[113]]
-			state = 9
-		elseif state == 59 then
-			v82 = i_1
-			state = 60
-		elseif state == 60 then
-			if v82 ~= 74 then
-				state = 62
+		elseif controlFlowState == 57 then
+			numericValue9 = 40
+			stringValue2 = "Destroying"
+			controlFlowState = 16
+		elseif controlFlowState == 58 then
+			temporaryValue83 = temporaryValue78[capturedValue1[113]]
+			controlFlowState = 9
+		elseif controlFlowState == 59 then
+			temporaryValue82 = firstLoopIndex
+			controlFlowState = 60
+		elseif controlFlowState == 60 then
+			if temporaryValue82 ~= 74 then
+				controlFlowState = 62
 			else
-				state = 61
+				controlFlowState = 61
 			end
-		elseif state == 61 then
-			v80 = v78[upvalue1[107]]
-			state = 2
-		elseif state == 62 then
-			if v82 ~= 78 then
-				state = 2
+		elseif controlFlowState == 61 then
+			temporaryValue80 = temporaryValue78[capturedValue1[107]]
+			controlFlowState = 2
+		elseif controlFlowState == 62 then
+			if temporaryValue82 ~= 78 then
+				controlFlowState = 2
 			else
-				state = 63
+				controlFlowState = 63
 			end
-		elseif state == 63 then
-			v81 = v78[upvalue1[107]]
-			state = 2
+		elseif controlFlowState == 63 then
+			temporaryValue81 = temporaryValue78[capturedValue1[107]]
+			controlFlowState = 2
 		end
 	end
 end
