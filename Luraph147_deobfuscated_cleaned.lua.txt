@@ -1,14 +1,3 @@
--- FULL-FILE READABILITY PASS
--- Descriptive identifiers replace abbreviated/generated names throughout.
--- Formatting and identifier changes only; control flow and expressions are preserved.
--- Names such as temporaryValue78 and capturedValue0 are descriptive placeholders,
--- not claims about the original variables' exact meanings.
--- Known source limitations:
---   * Captured prototype 27 was not lifted.
---   * VM loop-control values remain unresolved in this standalone output.
---   * State-machine control flow has not been rewritten because doing so without
---     the missing runtime context could change program behavior.
-
 local function createStyledTextButton(parent, text, argumentValues, backgroundColor3, textColor3)
 	local textButton = Instance.new("TextButton", parent)
 	local udim2 = UDim2.new(1, -28, 0, 36)
@@ -22,10 +11,9 @@ local function createStyledTextButton(parent, text, argumentValues, backgroundCo
 	textButton.AutoButtonColor = false
 	Instance.new("UICorner", textButton).CornerRadius = ("UICorner").new(0, 8)
 	local mouseEnter = textButton.MouseEnter
-	local temporaryValue78 = mouseEnter
 	local connect = mouseEnter.Connect
 
-	connect(temporaryValue78, function()
+	connect(mouseEnter, function()
 		textButton.BackgroundColor3 = backgroundColor3:Lerp(Color3.new(1, 1, 1), 0.08)
 	end)
 
@@ -1048,14 +1036,3 @@ local function connectRecoveredInstanceEvents(capturedValue0, capturedValue1, ca
 		end
 	end
 end
-
--- ============================================================
--- ------------------------------------------------------------
---  recovered functions : 6
---  runtime-built funcs : 6 (lifted separately: named from what they do, else recovered_proto_*)
---  output lines         : 1040
---  Roblox API calls     : 7
--- ------------------------------------------------------------
--- ============================================================
-
---deobf by daily deobf
