@@ -1,0 +1,4403 @@
+local v = ...
+
+do
+	local j = v.j
+	local i = v.i
+	local x = v.X
+	local v2 = i[v.W]
+	local v3 = i[v.d]
+	local v4 = i[v.Y]
+	local m = v.M
+	local e = v.E
+	local v5 = e[v.r]
+	local o = v.O
+	local f = v.F
+	local v6 = i[v.H]
+	local v7 = e[v.L]
+	local e2 = v.e
+	local v8 = i[v.k]
+	local v9 = i[v.n]
+	local v10 = i[v.z]
+	local tbl = {}
+	local c = v.C
+	local sub = i.sub
+	local v11 = i[v.J]
+	local v12 = i[v.u]
+	local b = v.B
+	local v13 = e[v.Q]
+	local concat = c.concat
+	local v14 = v._
+	local v15 = e[v.v]
+	local tbl2 = { [v.p] = v.R, [true] = v.p }
+	local m2 = v.m
+	local v16 = e[v.Z]
+	local v17 = e[v.P]
+	local v18 = e[v.s]
+	local wrap = e.wrap
+	local q = v.q
+	local f2 = v.f
+	local v19 = m2(v.g, v.h)
+
+	local function fn()
+		return tbl2[false]
+	end
+
+	local info = v19.info
+	local v20 = v19[v.N]
+
+	local function fn2(arg)
+		return not tbl2[not arg]
+	end
+
+	local function fn3()
+		local function fn4()
+			local byte = string.byte
+			local str = string.rep(" ", 8)
+
+			local function fn5(arg, arg2)
+				local n = 1
+				local n2 = 0
+
+				while arg > 0 do
+					if arg2 > 0 then
+						local n3 = arg % 2
+						local n4 = arg2 % 2
+
+						if n3 ~= n4 then
+							n2 += n
+						end
+
+						arg = (arg - n3) / 2
+						arg2 = (arg2 - n4) / 2
+						n *= 2
+						continue
+					end
+
+					break
+				end
+
+				if arg < arg2 then
+					arg = arg2
+				end
+
+				while arg > 0 do
+					local n3 = arg % 2
+
+					if n3 > 0 then
+						n2 += n
+					end
+
+					arg = (arg - n3) / 2
+					n *= 2
+				end
+
+				return n2
+			end
+
+			local function fn6(arg, arg2, arg3)
+				if arg3 then
+					local n = arg / 2 ^ (arg2 - 1) % 2 ^ (arg3 - 1 - arg2 - 1 + 1)
+					return n - n % 1
+				end
+				local n = 2 ^ (arg2 - 1)
+				local flag = arg % (n + n) >= n
+
+				if flag then
+					flag = 1
+				end
+
+				return flag or 0
+			end
+
+			local function fn7()
+				local v21, v22, v23, v24 = byte(str, 1, 4)
+				return fn5(v24, 64) * 16777216 + fn5(v23, 32) * 65536 + fn5(v22, 16) * 256 + fn5(v21, 8)
+			end
+
+			local function fn8()
+				local v21 = fn7()
+				local v22 = fn7()
+				local n = 1
+				local n2 = fn6(v22, 1, 20) * 4294967296 + v21
+				local n3 = fn6(v22, 21, 31)
+				local n4 = -1 ^ fn6(v22, 32)
+
+				if n3 ~= 0 then
+					if n3 == 2047 then
+						local flag = n2 == 0
+
+						if flag then
+							flag = n4 * 1 / 0
+						end
+
+						return flag or n4 * 0 / 0
+					end
+				else
+					if n2 == 0 then
+						return n4 * 0
+					end
+					n3 = 1
+					n = 0
+				end
+
+				return n4 * 2 ^ (n3 - 1023) * (n + n2 / 4503599627370496)
+			end
+
+			local function fn9()
+				local n = 1
+				local v21 = fn7()
+				local tbl3, v22, v23, v24, v25, v26, v27
+
+				if not (1 <= 0) then
+					if n <= v21 then
+						while true do
+							tbl3 = {}
+
+							while true do
+								if not (q_2 <= 0) then
+									if not (F_2 <= O_2) then
+										break
+									end
+								elseif not (F_2 >= O_2) then
+									break
+								end
+
+								v22 = fn5
+								tbl3[fn5(fn7(), fn7())] = v22(fn7(), fn7())
+								v23 = fn5
+								tbl3[fn5(fn7(), fn7())] = v23(fn7(), fn7())
+							end
+
+							fn7()
+
+							while true do
+								if not (q_2 <= 0) then
+									if not (F_2 <= O_2) then
+										break
+									end
+								elseif not (F_2 >= O_2) then
+									break
+								end
+
+								while true do
+									if not (q_3 <= 0) then
+										if not (F_3 <= O_3) then
+											break
+										end
+									elseif not (F_3 >= O_3) then
+										break
+									end
+
+									v24 = fn8()
+
+									if v24 then
+										v24 = fn7()
+									end
+
+									v25 = tbl3[fn8()] or fn5(fn8(), fn8())
+									tbl3[v24] = v25
+									v26 = fn7()
+									v27 = fn8()
+
+									if v27 then
+										v27 = fn8()
+									end
+
+									tbl3[v26] = v27
+									tbl3[fn6(fn8(), fn7())] = { fn8(), fn7() }
+								end
+							end
+						end
+					end
+				elseif n >= v21 then
+					while true do
+						tbl3 = {}
+
+						while true do
+							if not (q_2 <= 0) then
+								if not (F_2 <= O_2) then
+									break
+								end
+							elseif not (F_2 >= O_2) then
+								break
+							end
+
+							v22 = fn5
+							tbl3[fn5(fn7(), fn7())] = v22(fn7(), fn7())
+							v23 = fn5
+							tbl3[fn5(fn7(), fn7())] = v23(fn7(), fn7())
+						end
+
+						fn7()
+
+						while true do
+							if not (q_2 <= 0) then
+								if not (F_2 <= O_2) then
+									break
+								end
+							elseif not (F_2 >= O_2) then
+								break
+							end
+
+							while true do
+								if not (q_3 <= 0) then
+									if not (F_3 <= O_3) then
+										break
+									end
+								elseif not (F_3 >= O_3) then
+									break
+								end
+
+								v24 = fn8()
+
+								if v24 then
+									v24 = fn7()
+								end
+
+								v25 = tbl3[fn8()] or fn5(fn8(), fn8())
+								tbl3[v24] = v25
+								v26 = fn7()
+								v27 = fn8()
+
+								if v27 then
+									v27 = fn8()
+								end
+
+								tbl3[v26] = v27
+								tbl3[fn6(fn8(), fn7())] = { fn8(), fn7() }
+							end
+						end
+					end
+				end
+
+				return fn5(fn8(), fn7())
+			end
+
+			while fn9() do
+				fn9()
+			end
+		end
+
+		fn4()
+		LPH_CRASH()
+	end
+
+	local u = v.U
+
+	local function fn4(arg)
+		if fn2(arg) then
+			fn3()
+		end
+	end
+
+	local function fn5(arg)
+		if fn(arg) then
+			fn3()
+		end
+	end
+
+	local function fn6(arg, arg2)
+		if fn2(arg) then
+			if arg == nil then
+				if fn2(arg2) then
+					if arg2 == v.V then
+						return v.R
+					end
+				end
+
+				return v.p
+			end
+		end
+
+		tbl[arg] = v.R
+		local v21 = tbl[arg2]
+		tbl[arg] = v.V
+		return v21
+	end
+
+	local function fn7(arg, arg2)
+		return not fn6(arg, arg2)
+	end
+
+	local function fn8(arg, arg2)
+		if fn7(arg, arg2) then
+			fn3()
+		end
+	end
+
+	local function fn9(arg, arg2)
+		if fn6(arg, arg2) then
+			fn3()
+		end
+	end
+
+	local function fn10()
+		error("devirt: needs a constant that is not decoded yet (at 0:8)")
+	end
+
+	local function fn11(arg)
+		fn4(arg)
+		local v21 = fn8
+		local w = v.w
+		local v22 = q(arg)
+		v21(w, v22)
+		local v23 = fn8
+		local v24 = v.V
+		local v25 = u(arg)
+		v23(v24, v25)
+		b(v14, arg, v.V)
+	end
+
+	local b2 = v.b
+
+	local function fn12(arg)
+		local n = 2166136261
+		local tbl3 = { v9(arg, 1, -1) }
+
+		while true do
+			local v21, v22, n2
+
+			if not (q_1 <= 0) then
+				if F_1 <= O_1 then
+					v21 = F_1
+
+					while true do
+						v22 = bit32.bxor(n, tbl3[v21])
+
+						if not (v22 < 134217728) then
+							n2 = v22 % 65536
+							n = (((v22 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+							local exitTo = nil
+
+							while true do
+								if not (q_1 <= 0) then
+									exitTo = 1
+									break
+								else
+									if F_1 >= O_1 then
+										v21 = F_1
+										v22 = bit32.bxor(n, tbl3[v21])
+
+										if not (v22 < 134217728) then
+											n2 = v22 % 65536
+											n = (((v22 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+										else
+											n = v22 * 16777619 % 4294967296
+										end
+
+										continue
+									end
+
+									break
+								end
+							end
+
+							if exitTo == 1 then
+								if F_1 <= O_1 then
+									v21 = F_1
+									continue
+								end
+							end
+
+							break
+						else
+							n = v22 * 16777619 % 4294967296
+							local exitTo2 = nil
+
+							while true do
+								if not (q_1 <= 0) then
+									exitTo2 = 1
+									break
+								else
+									if F_1 >= O_1 then
+										v21 = F_1
+										v22 = bit32.bxor(n, tbl3[v21])
+
+										if not (v22 < 134217728) then
+											n2 = v22 % 65536
+											n = (((v22 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+										else
+											n = v22 * 16777619 % 4294967296
+										end
+
+										continue
+									end
+
+									break
+								end
+							end
+
+							if exitTo2 == 1 then
+								if F_1 <= O_1 then
+									v21 = F_1
+									continue
+								end
+							end
+
+							break
+						end
+					end
+				end
+
+				return n
+			else
+				if F_1 >= O_1 then
+					v21 = F_1
+					v22 = bit32.bxor(n, tbl3[v21])
+
+					if not (v22 < 134217728) then
+						n2 = v22 % 65536
+						n = (((v22 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+					else
+						n = v22 * 16777619 % 4294967296
+					end
+
+					continue
+				end
+
+				break
+			end
+		end
+
+		return n
+	end
+
+	local tbl3 = {}
+	local o3 = v.o3
+
+	local function fn13(arg, arg2)
+		if fn(arg) then
+			local v21 = fn8
+			local v22 = q(arg)
+			v21("function", v22)
+			fn10(v.j3, f, arg, tbl3)
+			local v23, v24, v25, v26, v27, v28 = info(arg, v.i3)
+			fn8("[C]", v23)
+			fn8(-1, v24)
+			fn8(0, v26)
+			fn8(v.R, v27)
+			fn8(arg, v28)
+
+			if arg2 then
+				fn8(arg2, v25)
+			end
+		end
+	end
+
+	fn13(u, v.X3)
+	fn13(v14, v.W3)
+	local d3 = v.d3
+	fn13(e2, v.Y3)
+	local v21 = i[v.M3]
+	local v22 = c[v.E3]
+	fn13(x, v.r3)
+	fn13(b2, v.O3)
+	fn13(f2, v.F3)
+	fn13(m, v.L3)
+	fn13(o3, "xpcall")
+	fn13(m2, v.e3)
+	fn13(d3, v.V3)
+	local v23 = next
+	fn13(b, v.k3)
+	fn13(q, v.n3)
+	fn13(v23, v.z3)
+	fn13(j, v.C3)
+	fn13(f, v.J3)
+	fn13(o, v.u3)
+	fn13(v2, v.W)
+	fn13(v3, v.d)
+	fn13(v4, v.Y)
+	fn13(v6, v.H)
+	fn13(v8, v.k)
+	fn13(v9, v.n)
+	fn13(v10, v.z)
+	fn13(sub, v.B3)
+	local q3 = v.Q3
+	fn13(v11, v.J)
+	fn13(v12, "unpack")
+	fn13(v21, v.M3)
+	fn13(concat, v._3)
+	fn13(v22, v.E3)
+	fn13(v5, v.r)
+	fn13(v7, v.L)
+	local v32 = v.v3
+	fn13(v13, v.Q)
+	fn13(v15, v.v)
+	fn13(v16, "status")
+	fn13(v17, v.P)
+	fn13(v18, v.s)
+	fn13(wrap, v.p3)
+	fn13(v32, v.u)
+	fn13(info, v.R3)
+	local str = "traceback"
+	fn13(v20, str)
+	fn13(q3)
+	local tbl4 = {}
+
+	local v24 = wrap(function()
+		v17(1862991465)
+		v17(2074677909)
+	end)
+
+	fn8(v24(), 1862991465)
+	fn8(v24(), 2074677909)
+
+	local function fn14(arg)
+		return (info(arg + 1, v.m3))
+	end
+
+	local function fn15(arg)
+		local v25 = fn(arg)
+
+		if v25 then
+			local function fn16()
+				fn8(fn14(1), v25)
+				fn8(fn14(2), arg)
+				fn8(fn14(3), o3)
+				fn8(fn14(4), str)
+				error("devirt: needs a constant that is not decoded yet (at 0:34)")
+			end
+
+			error("devirt: needs a constant that is not decoded yet (at 0:16)")
+		end
+	end
+
+	fn15(j, -22845)
+	fn15(f, -15079)
+	fn15(u)
+	fn15(v14)
+	fn15(e2)
+	fn15(x)
+	fn15(b2)
+	fn15(f2)
+	fn15(m2)
+	fn15(q)
+	local tbl5 = { 11, [6] = 8, 9 }
+	fn15(v23)
+	local tbl6 = {}
+	fn15(o)
+	fn15(v2)
+	fn15(v3)
+	fn15(v4)
+	fn15(v6)
+	fn15(v9)
+	fn15(v10)
+	fn15(v10)
+	fn15(v11)
+	fn15(v8, v.V)
+	fn15(v12)
+	fn15(v21)
+	fn15(concat)
+	fn15(v22)
+	fn15(v13)
+	fn15(v15)
+
+	local tbl7 = {
+		1,
+		5,
+		9,
+		13,
+		2,
+		6,
+		10,
+		14,
+		3,
+		7,
+		11,
+		15,
+		4,
+		8,
+		12,
+		16,
+		1,
+		6,
+		11,
+		16,
+		2,
+		7,
+		12,
+		13,
+		3,
+		8,
+		9,
+		14,
+		4,
+		5,
+		10,
+		15,
+	}
+
+	fn15(v16)
+	fn15(v18)
+	fn15(wrap)
+	fn15(v32)
+	fn15(info)
+	fn15(q3)
+	local count = 0
+	local n = 0
+
+	local tbl8 = {
+		[793184576] = 292,
+		[3861131734] = 146,
+		[3354470532] = 146,
+		[1478062762] = 584,
+		[156436828] = 584,
+		[3105969070] = 584,
+		[487225279] = 146,
+		[729126048] = 584,
+		[1349353498] = 584,
+		[2320936847] = 584,
+		[3796537724] = 584,
+		[3011115676] = 584,
+		[1123411596] = 584,
+		[343037766] = 584,
+		[3167590236] = 584,
+		[3966264704] = 584,
+		[2204223454] = 584,
+		[2487148819] = 146,
+		[1267142689] = 584,
+		[3002643562] = 584,
+		[48342080] = 584,
+		[3804149269] = 584,
+		[1642754488] = 292,
+		[8527074] = 584,
+	}
+
+	j()
+	local v25 = table.pack(F_1())
+
+	if v25[1] then
+		local v26 = v25[2]
+		local exitTo = nil
+		local z3, v27
+
+		while true do
+			z3 = v.Z3
+			v27 = q(v26)
+
+			if fn6(z3, v27) then
+				exitTo = 1
+				break
+			else
+				local v28 = table.pack(F_1())
+				if v28[1] then
+					v26 = v28[2]
+					continue
+				end
+				break
+			end
+		end
+
+		if exitTo == 1 then
+			local exitTo3, exitTo2, n2, exitTo5, exitTo4
+
+			if not (#v26 < 20) then
+				exitTo3 = nil
+
+				while true do
+					local v28 = table.pack(F_1())
+
+					if v28[1] then
+						v26 = v28[2]
+						exitTo2 = nil
+
+						while true do
+							z3 = v.Z3
+							v27 = q(v26)
+
+							if fn6(z3, v27) then
+								exitTo2 = 1
+								break
+							else
+								local v29 = table.pack(F_1())
+								if v29[1] then
+									v26 = v29[2]
+									continue
+								end
+								break
+							end
+						end
+
+						if exitTo2 == 1 then
+							if not (#v26 < 20) then
+								continue
+							else
+								exitTo3 = 1
+								break
+							end
+						end
+
+						break
+					else
+						break
+					end
+				end
+
+				if exitTo3 == 1 then
+					n2 = tbl8[fn12(v26)] or 0
+					n += n2
+					count += 1
+
+					if not (count > 50) then
+						exitTo5 = nil
+
+						while true do
+							local v28 = table.pack(F_1())
+
+							if v28[1] then
+								v26 = v28[2]
+								exitTo4 = nil
+
+								while true do
+									z3 = v.Z3
+									v27 = q(v26)
+
+									if fn6(z3, v27) then
+										exitTo4 = 1
+										break
+									else
+										local v29 = table.pack(F_1())
+										if v29[1] then
+											v26 = v29[2]
+											continue
+										end
+										break
+									end
+								end
+
+								if exitTo4 == 1 then
+									if not (#v26 < 20) then
+										exitTo5 = 1
+										break
+									else
+										n2 = tbl8[fn12(v26)] or 0
+										n += n2
+										count += 1
+										if not (count > 50) then
+											continue
+										end
+									end
+								end
+
+								break
+							else
+								break
+							end
+						end
+
+						if exitTo5 == 1 then
+							while true do
+								exitTo3 = nil
+
+								while true do
+									local v28 = table.pack(F_1())
+
+									if v28[1] then
+										v26 = v28[2]
+										exitTo2 = nil
+
+										while true do
+											z3 = v.Z3
+											v27 = q(v26)
+
+											if fn6(z3, v27) then
+												exitTo2 = 1
+												break
+											else
+												local v29 = table.pack(F_1())
+												if v29[1] then
+													v26 = v29[2]
+													continue
+												end
+												break
+											end
+										end
+
+										if exitTo2 == 1 then
+											if not (#v26 < 20) then
+												continue
+											else
+												exitTo3 = 1
+												break
+											end
+										end
+
+										break
+									else
+										break
+									end
+								end
+
+								if exitTo3 == 1 then
+									n2 = tbl8[fn12(v26)] or 0
+									n += n2
+									count += 1
+
+									if not (count > 50) then
+										exitTo5 = nil
+
+										while true do
+											local v28 = table.pack(F_1())
+
+											if v28[1] then
+												v26 = v28[2]
+												exitTo4 = nil
+
+												while true do
+													z3 = v.Z3
+													v27 = q(v26)
+
+													if fn6(z3, v27) then
+														exitTo4 = 1
+														break
+													else
+														local v29 = table.pack(F_1())
+														if v29[1] then
+															v26 = v29[2]
+															continue
+														end
+														break
+													end
+												end
+
+												if exitTo4 == 1 then
+													if not (#v26 < 20) then
+														exitTo5 = 1
+														break
+													else
+														n2 = tbl8[fn12(v26)] or 0
+														n += n2
+														count += 1
+														if not (count > 50) then
+															continue
+														end
+													end
+												end
+
+												break
+											else
+												break
+											end
+										end
+
+										if exitTo5 == 1 then
+											continue
+										end
+									end
+								end
+
+								break
+							end
+						end
+					end
+				end
+			else
+				n2 = tbl8[fn12(v26)] or 0
+				n += n2
+				count += 1
+
+				if not (count > 50) then
+					exitTo5 = nil
+
+					while true do
+						local v28 = table.pack(F_1())
+
+						if v28[1] then
+							v26 = v28[2]
+							exitTo4 = nil
+
+							while true do
+								z3 = v.Z3
+								v27 = q(v26)
+
+								if fn6(z3, v27) then
+									exitTo4 = 1
+									break
+								else
+									local v29 = table.pack(F_1())
+									if v29[1] then
+										v26 = v29[2]
+										continue
+									end
+									break
+								end
+							end
+
+							if exitTo4 == 1 then
+								if not (#v26 < 20) then
+									exitTo5 = 1
+									break
+								else
+									n2 = tbl8[fn12(v26)] or 0
+									n += n2
+									count += 1
+									if not (count > 50) then
+										continue
+									end
+								end
+							end
+
+							break
+						else
+							break
+						end
+					end
+
+					if exitTo5 == 1 then
+						while true do
+							exitTo3 = nil
+							local exitTo6 = nil
+
+							while true do
+								local v28 = table.pack(F_1())
+
+								if v28[1] then
+									v26 = v28[2]
+									exitTo2 = nil
+
+									while true do
+										z3 = v.Z3
+										v27 = q(v26)
+
+										if fn6(z3, v27) then
+											exitTo2 = 1
+											break
+										else
+											local v29 = table.pack(F_1())
+											if v29[1] then
+												v26 = v29[2]
+												continue
+											end
+											break
+										end
+									end
+
+									if exitTo2 == 1 then
+										if #v26 < 20 then
+											exitTo6 = 2
+											break
+										end
+									else
+										exitTo6 = 1
+										break
+									end
+								else
+									break
+								end
+							end
+
+							if exitTo6 == 1 then
+								if exitTo3 == 1 then
+									n2 = tbl8[fn12(v26)] or 0
+									n += n2
+									count += 1
+
+									if not (count > 50) then
+										exitTo5 = nil
+
+										while true do
+											local v28 = table.pack(F_1())
+
+											if v28[1] then
+												v26 = v28[2]
+												exitTo4 = nil
+
+												while true do
+													z3 = v.Z3
+													v27 = q(v26)
+
+													if fn6(z3, v27) then
+														exitTo4 = 1
+														break
+													else
+														local v29 = table.pack(F_1())
+														if v29[1] then
+															v26 = v29[2]
+															continue
+														end
+														break
+													end
+												end
+
+												if exitTo4 == 1 then
+													if not (#v26 < 20) then
+														exitTo5 = 1
+														break
+													else
+														n2 = tbl8[fn12(v26)] or 0
+														n += n2
+														count += 1
+														if not (count > 50) then
+															continue
+														end
+													end
+												end
+
+												break
+											else
+												break
+											end
+										end
+
+										if exitTo5 == 1 then
+											continue
+										end
+									end
+								end
+							elseif exitTo6 == 2 then
+								exitTo3 = 1
+
+								if exitTo3 == 1 then
+									n2 = tbl8[fn12(v26)] or 0
+									n += n2
+									count += 1
+
+									if not (count > 50) then
+										exitTo5 = nil
+
+										while true do
+											local v28 = table.pack(F_1())
+
+											if v28[1] then
+												v26 = v28[2]
+												exitTo4 = nil
+
+												while true do
+													z3 = v.Z3
+													v27 = q(v26)
+
+													if fn6(z3, v27) then
+														exitTo4 = 1
+														break
+													else
+														local v29 = table.pack(F_1())
+														if v29[1] then
+															v26 = v29[2]
+															continue
+														end
+														break
+													end
+												end
+
+												if exitTo4 == 1 then
+													if not (#v26 < 20) then
+														exitTo5 = 1
+														break
+													else
+														n2 = tbl8[fn12(v26)] or 0
+														n += n2
+														count += 1
+														if not (count > 50) then
+															continue
+														end
+													end
+												end
+
+												break
+											else
+												break
+											end
+										end
+
+										if exitTo5 == 1 then
+											continue
+										end
+									end
+								end
+							elseif exitTo3 == 1 then
+								n2 = tbl8[fn12(v26)] or 0
+								n += n2
+								count += 1
+
+								if not (count > 50) then
+									exitTo5 = nil
+
+									while true do
+										local v28 = table.pack(F_1())
+
+										if v28[1] then
+											v26 = v28[2]
+											exitTo4 = nil
+
+											while true do
+												z3 = v.Z3
+												v27 = q(v26)
+
+												if fn6(z3, v27) then
+													exitTo4 = 1
+													break
+												else
+													local v29 = table.pack(F_1())
+													if v29[1] then
+														v26 = v29[2]
+														continue
+													end
+													break
+												end
+											end
+
+											if exitTo4 == 1 then
+												if not (#v26 < 20) then
+													exitTo5 = 1
+													break
+												else
+													n2 = tbl8[fn12(v26)] or 0
+													n += n2
+													count += 1
+													if not (count > 50) then
+														continue
+													end
+												end
+											end
+
+											break
+										else
+											break
+										end
+									end
+
+									if exitTo5 == 1 then
+										continue
+									end
+								end
+							end
+
+							break
+						end
+					end
+				end
+			end
+		end
+
+		if n >= 584 then
+			fn3()
+		end
+	end
+
+	local v26, v27 = b(m2, v.p)
+
+	if not v26 then
+		if v27 then
+			local z3 = v.Z3
+
+			if q(v27) ~= z3 then
+				fn3()
+			end
+		else
+			fn3()
+		end
+	else
+		fn3()
+	end
+
+	local v28, v29 = b(upv0)
+	local v30, v31 = b(upv1)
+	local v33, v34 = b(upv2)
+
+	if v28 then
+		fn3()
+	end
+
+	if v30 then
+		fn3()
+	end
+
+	if v33 then
+		fn3()
+	end
+
+	local function fn16(arg)
+		local v35 = v4(arg, v.P3)
+		local v36 = v.V
+		local v37 = v2(arg, v.P3)()
+		local v38, v39 = v6(arg, v.P3)
+
+		if not v38 then
+			fn3()
+		end
+
+		if not v39 then
+			fn3()
+		end
+
+		local v40 = sub(arg, v38 + 1, v39 - 1)
+		local v41 = v8(v9(arg, v38 + 1, v39 - 1))
+
+		v10(arg, v.P3, function(arg2)
+			v36 = arg2
+		end)
+
+		if not v35 then
+			fn3()
+		end
+
+		if not v37 then
+			fn3()
+		end
+
+		if not v40 then
+			fn3()
+		end
+
+		if not v41 then
+			fn3()
+		end
+
+		local n2 = v37 + 0
+
+		if not v36 then
+			fn3()
+		end
+
+		local n3 = v35 + 0
+		local n4 = v40 + 0
+		fn8(v35, v37)
+		local n5 = v41 + 0
+		fn8(v37, v40)
+		fn8(v40, v41)
+		fn8(v41, v36)
+		fn8(n3, n2)
+		fn8(n2, n4)
+		fn8(n4, n5)
+		fn8(n5, v36 + 0)
+		return n3
+	end
+
+	local v35 = fn16(v29)
+	local v36 = fn16(v31)
+	local v37 = fn16(v34)
+	fn8(v35, v36)
+	fn8(v36, v37)
+	fn8(v37, v35)
+	fn11(nil --[[ the caller's registers ]])
+	v14(v30, v.V)
+	fn4(upv3)
+	fn8(v.w, q(upv3))
+	fn8(9, #upv3)
+	local n2 = 1
+
+	while true do
+		fn8(v.s3, q(upv3[n2]))
+
+		if not (q_1 <= 0) then
+			if F_1 <= O_1 then
+				n2 = F_1
+				continue
+			end
+			break
+		else
+			if F_1 >= O_1 then
+				n2 = F_1
+				continue
+			end
+			break
+		end
+	end
+
+	local v38 = upv3[7]
+	local n3 = 1779125526 + v.q3(upv3[8] + upv3[1] - upv3[9], 8) - v38 + upv3[4]
+
+	while true do
+		if not (q_1 <= 0) then
+			if F_1 <= O_1 then
+				upv4()
+				continue
+			end
+			break
+		else
+			if F_1 >= O_1 then
+				upv4()
+				continue
+			end
+			break
+		end
+	end
+
+	local v39 = upv3[1]
+	local v40 = upv3[5]
+	local n4 = -333447162 + v.q3(v.f3(v.g3(upv3[4], upv3[6]), v39) + v40 + upv3[8], 20)
+
+	while true do
+		if not (q_1 <= 0) then
+			if F_1 <= O_1 then
+				upv5()
+				continue
+			end
+			break
+		else
+			if F_1 >= O_1 then
+				upv5()
+				continue
+			end
+			break
+		end
+	end
+
+	local h3 = v.h3
+	local band = v.N3.band
+	local u3 = v.U3
+	local flag = upv3[2] - upv3[9] >= upv3[1]
+
+	if flag then
+		flag = upv3[8]
+	end
+
+	local v41 = band(u3(flag or upv3[5], 31), upv3[5])
+	local n5 = -4294967286 + h3(v41)
+
+	while true do
+		if not (q_1 <= 0) then
+			if F_1 <= O_1 then
+				upv6()
+				continue
+			end
+			break
+		else
+			if F_1 >= O_1 then
+				upv6()
+				continue
+			end
+			break
+		end
+	end
+
+	local v42 = upv7()
+	local v43 = nil
+	local v44 = nil
+	local n6 = 93
+
+	while true do
+		if not (q_1 <= 0) then
+			if F_1 <= O_1 then
+				tbl4[bit32.bxor(n6, 160)] = v8(n6)
+				n6 = (121 * n6 + 125) % 256
+				continue
+			end
+
+			break
+		else
+			if F_1 >= O_1 then
+				tbl4[bit32.bxor(n6, 160)] = v8(n6)
+				n6 = (121 * n6 + 125) % 256
+				continue
+			end
+
+			break
+		end
+	end
+
+	local function fn17(arg)
+		local n7 = arg[1]
+		local v45 = arg[2]
+
+		if v45 ~= 36 then
+			if v45 ~= 51 then
+				if v45 == 246 then
+					if n7 ~= 0 then
+						n7 = -n7
+					end
+				elseif v45 == 221 then
+					if n7 ~= 0 then
+						n7 = -n7
+					end
+				end
+			elseif v9(n7, 1, 1) ~= 0 then
+				local n8 = #n7
+				local n9 = (121 * v9(n7, 2, 2) + 125) % 256
+
+				if not (n8 >= 600) then
+					local x2 = v.x
+
+					while true do
+						local v46
+
+						if not (q_1 <= 0) then
+							if F_1 <= O_1 then
+								v46 = F_1
+								x2 ..= tbl4[bit32.bxor(v9(n7, v46), n9)]
+								n9 = (121 * n9 + 125) % 256
+								continue
+							end
+
+							break
+						else
+							if F_1 >= O_1 then
+								v46 = F_1
+								x2 ..= tbl4[bit32.bxor(v9(n7, v46), n9)]
+								n9 = (121 * n9 + 125) % 256
+								continue
+							end
+
+							break
+						end
+					end
+
+					n7 = x2
+				else
+					local tbl9 = {}
+
+					while true do
+						local v46, n10
+
+						if not (q_1 <= 0) then
+							if F_1 <= O_1 then
+								v46 = F_1
+								n10 = v46 - 2
+								tbl9[n10] = tbl4[bit32.bxor(v9(n7, v46), n9)]
+								n9 = (121 * n9 + 125) % 256
+								continue
+							end
+
+							break
+						else
+							if F_1 >= O_1 then
+								v46 = F_1
+								n10 = v46 - 2
+								tbl9[n10] = tbl4[bit32.bxor(v9(n7, v46), n9)]
+								n9 = (121 * n9 + 125) % 256
+								continue
+							end
+
+							break
+						end
+					end
+
+					local n10 = #tbl9
+
+					while n10 > 1 do
+						local count2 = 1
+						local n11 = 1
+						local n12 = n10 - 1
+
+						while n11 <= n12 do
+							tbl9[count2] = tbl9[n11] .. tbl9[n11 + 1]
+							count2 += 1
+							n11 += 2
+						end
+
+						if n11 == n10 then
+							tbl9[count2] = tbl9[n11]
+							count2 += 1
+						end
+
+						n10 = count2 - 1
+					end
+
+					n7 = tbl9[1]
+				end
+			else
+				n7 = sub(n7, 2)
+			end
+		else
+			n7 = not n7
+		end
+
+		while true do
+			local v46, v47, v48, v49
+
+			if not (q_1 <= 0) then
+				if F_1 <= O_1 then
+					v46 = F_1
+					v47 = arg[v46]
+					v48 = arg[v46 + 1]
+					v49 = arg[v46 + 2]
+					v47[v49][v48] = n7
+					v47[tbl5[v49]][v48] = v.V
+					continue
+				end
+
+				break
+			else
+				if F_1 >= O_1 then
+					v46 = F_1
+					v47 = arg[v46]
+					v48 = arg[v46 + 1]
+					v49 = arg[v46 + 2]
+					v47[v49][v48] = n7
+					v47[tbl5[v49]][v48] = v.V
+					continue
+				end
+
+				break
+			end
+		end
+	end
+
+	local tbl9 = { [v.w3] = function(arg, key)
+		local v45 = arg[0][key]
+
+		if v45 then
+			local v46 = v43[v45]
+			v43[v45] = v.V
+			fn17(v46)
+			return arg[key]
+		end
+
+		fn3()
+	end }
+
+	for _, value in v44, nil do
+		local v45 = value[2]
+		local v46 = value[6]
+		local v47 = value[1]
+		v45[0] = value[9]
+		v46[0] = value[8]
+		v47[0] = value[11]
+		v14(v45, tbl9)
+		v14(v46, tbl9)
+		v14(v47, tbl9)
+	end
+
+	local g3 = v.G3
+	local v45 = v.V
+
+	local v46, v47 = b(q3, v3(v.b3, [[
+
+				 .@%(/*,.......      ...,,*/(#%&@@.
+			 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.
+		   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.
+		 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,
+		#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%
+	   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %
+	  /  &@@@@@@@@(%@# *&&*&@@@@#/&@@@@/%%.,%@@@@@@@%/@@&(,  ,,,...  *%@@@# *
+	#  .&@@@@@@@@@@@,((%@@@@@#.    ,&@@#@@&* .&@@@@@&,.#@@@@/&@@%(@@@&(/,(&, /,
+ (/   (@&&&%&@@@&/, ,@#(@@@@,        #@@/,&@& /@@@@@,%#%@@@@@(     *@@@@@&,%%. .
+/  #/,#@@@&#(//#@@@/ %@@@&@@@(.    ,&@@(.*/*  %@@*   %@@@@@@%       (@@&(*...%&.
+ ///@@&,  (&@@#,   /@/ ,*&@@@@#&@@%#%((%@&* /@@@@@@&. #@@@#&@@@&%%@@@@@@&,/(*@/#
+%%.&@# .&@@@# /@@@@%&@@@&/.   ,/((/*,  ./&@@@@@@@@@@,*&(./%@@#*&@@@(#(....,&#*@/
+@%.&& .&@@@&*    /&@@@@@@@@@@@@@@@@&@@#/(%@@@@@@@@@@&,  (@@@@@@@@@@@@/,@@@@@#.&*
+&&,%% .&*    /@@@(.  ,(@@@@@&/(////#( /&@@@@@@@@@@@@@@@(  ,&@@@@@@@@&, (@@&*/@(/
+.%*#@( /@@@@( *@@@@@@/     *%@@@@@@@&.,@& ,#, .&@@@@@@# .#*%&/,#@@@@*   *@@&/*&*
+ .&/.#@@@@@@@,   *&@@%.,&@@&(,    ,(%@%&@@@@@@@@@(.*,  /@@@@@@@@@&,      %@@@@..
+@* .%@@@@@@@@(       .   (@@@@@@@@(       .*(%&@@@@@@@@@@@@&(,  ./.*@%   /@@% ./
+  @* .&@@@@@@&.             ./&@@@*.&@@@@@@@&, ,**,.    .,*(&(.%@@# %@*  ,@@% ,#
+	&, /@@@@@@*                    .#@@@@@@@@*.%@@@@@(,@@@@@@& ,%(.      .&@% ,#
+	  / *@@@@@#                                                           %@&.,#
+	  (( .&@@@@*                                                          #@&.,#
+	   .&. ,&@@@,                                                         (@&.,#
+		  #. .%@@* /@@/                                                   /@&.,(
+			./  #@%. %@&,,#,                                              /@@,./
+			  *(  #@%. . (@@@@@%/,                                        /@@,.*
+				//  %@&, *@@@@@@@@( (@%/.                                 #@@, (
+				  #* .&@@#. (@@@@&.*@@@@@@@@%. */.                  *..%*.&@@, /
+					@* .%@@@%, ,/ .@@@@@@@@@@,.%@@@@@% .&@@@* #@&..&@*,* %@@&. *
+					   /  *&@@@@%,   *(&@@@@&. #@@@@@* #@@@% (@@* ,.   /@@@@* (
+						 @#. .#@@@@@@&(,.                      .,*(%&@@@@@&..(
+							 &(.   ./%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@(. ((
+								  ,#/*.       ..,,,,,,,,....          ,/#
+
+]], v.K3, v.K3), g3, v45)
+
+	local fn18
+
+	if v46 then
+		if v47 then
+			local s3 = v.S3
+
+			if q(v47) ~= s3 then
+				fn18 = function()
+					d3(v.c3)
+				end
+			end
+		else
+			fn18 = function()
+				d3(v.c3)
+			end
+		end
+	else
+		fn18 = function()
+			d3(v.c3)
+		end
+	end
+
+	local str2 = v.x3 .. v11(v.A3, 63)
+
+	while true do
+		local v48
+
+		if not (q_1 <= 0) then
+			if F_1 <= O_1 then
+				v48 = F_1
+				tbl6[v48] = v8(v48)
+				continue
+			end
+
+			break
+		else
+			if F_1 >= O_1 then
+				v48 = F_1
+				tbl6[v48] = v8(v48)
+				continue
+			end
+
+			break
+		end
+	end
+
+	local function fn19(...)
+		-- unresolved native/runtime closure: closure maker did not return the VM closure
+		return nil
+	end
+
+	local function fn20(arg, arg2, arg3)
+		local tbl10 = { 1634760805, 857760878, 2036477234, 1797285236, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+
+		while true do
+			local v48, n7, n8
+
+			if not (q_1 <= 0) then
+				if F_1 <= O_1 then
+					v48 = F_1
+					n7 = (v48 - 1) * 4 + 1
+					n8 = v48 + 4
+					tbl10[n8] = arg2[n7 + 3] * 16777216 + arg2[n7 + 2] * 65536 + arg2[n7 + 1] * 256 + arg2[n7]
+					continue
+				end
+
+				break
+			else
+				if F_1 >= O_1 then
+					v48 = F_1
+					n7 = (v48 - 1) * 4 + 1
+					n8 = v48 + 4
+					tbl10[n8] = arg2[n7 + 3] * 16777216 + arg2[n7 + 2] * 65536 + arg2[n7 + 1] * 256 + arg2[n7]
+					continue
+				end
+
+				break
+			end
+		end
+
+		while true do
+			local v48, n7, n8
+
+			if not (q_1 <= 0) then
+				if F_1 <= O_1 then
+					v48 = F_1
+					n7 = (v48 - 1) * 4 + 1
+					n8 = v48 + 13
+					tbl10[n8] = arg3[n7 + 3] * 16777216 + arg3[n7 + 2] * 65536 + arg3[n7 + 1] * 256 + arg3[n7]
+					continue
+				end
+
+				break
+			else
+				if F_1 >= O_1 then
+					v48 = F_1
+					n7 = (v48 - 1) * 4 + 1
+					n8 = v48 + 13
+					tbl10[n8] = arg3[n7 + 3] * 16777216 + arg3[n7 + 2] * 65536 + arg3[n7 + 1] * 256 + arg3[n7]
+					continue
+				end
+
+				break
+			end
+		end
+
+		if #arg / 64 % 1 > 0 then
+		end
+
+		local v48 = arg3[13]
+		local count2 = 0
+
+		return (v10(arg, str2, function(arg4)
+			tbl10[13] = count2
+			count2 += 1
+			local tbl11 = {}
+
+			while true do
+				local v49
+
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						v49 = F_1
+						tbl11[v49] = tbl10[v49]
+						continue
+					end
+
+					break
+				else
+					if F_1 >= O_1 then
+						v49 = F_1
+						tbl11[v49] = tbl10[v49]
+						continue
+					end
+
+					break
+				end
+			end
+
+			local n7 = #arg4
+			local x2 = v.x
+			fn19(tbl11, v48)
+
+			while true do
+				local v49, n8, n9, n10, str3, n11
+
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						v49 = F_1
+
+						while true do
+							n8 = (v49 - 1) / 4 + 1
+							n9 = n7 - v49 + 1
+							n10 = 256 ^ n9
+
+							if n9 > 4 then
+								n9 = 4
+							end
+
+							str3 = v.l3 .. n9
+							n11 = tbl11[n8] + tbl10[n8]
+							x2 ..= v21(str3, bit32.bxor(v12(str3, arg4, v49), n11) % n10)
+							local exitTo = nil
+
+							while true do
+								if not (q_1 <= 0) then
+									exitTo = 1
+									break
+								else
+									if F_1 >= O_1 then
+										v49 = F_1
+										n8 = (v49 - 1) / 4 + 1
+										n9 = n7 - v49 + 1
+										n10 = 256 ^ n9
+
+										if n9 > 4 then
+											n9 = 4
+										end
+
+										str3 = v.l3 .. n9
+										n11 = tbl11[n8] + tbl10[n8]
+										x2 ..= v21(str3, bit32.bxor(v12(str3, arg4, v49), n11) % n10)
+										continue
+									end
+
+									break
+								end
+							end
+
+							if exitTo == 1 then
+								if F_1 <= O_1 then
+									v49 = F_1
+									continue
+								end
+							end
+
+							break
+						end
+					end
+
+					return x2
+				else
+					if F_1 >= O_1 then
+						v49 = F_1
+						n8 = (v49 - 1) / 4 + 1
+						n9 = n7 - v49 + 1
+						n10 = 256 ^ n9
+
+						if n9 > 4 then
+							n9 = 4
+						end
+
+						str3 = v.l3 .. n9
+						n11 = tbl11[n8] + tbl10[n8]
+						x2 ..= v21(str3, bit32.bxor(v12(str3, arg4, v49), n11) % n10)
+						continue
+					end
+
+					break
+				end
+			end
+
+			return x2
+		end))
+	end
+
+	local function fn21(arg, arg2, arg3, arg4)
+		if not fn2(arg) then
+			local z3 = v.Z3
+			local v48 = q(arg)
+
+			if not fn7(z3, v48) then
+				local tbl10 = {
+					[56] = 8,
+					[57] = 9,
+					[55] = 7,
+					[98] = 11,
+					[102] = 15,
+					[100] = 13,
+					[52] = 4,
+					[97] = 10,
+					[54] = 6,
+					[50] = 2,
+					[49] = 1,
+					[53] = 5,
+					[66] = 11,
+					[70] = 15,
+					[65] = 10,
+					[67] = 12,
+					[101] = 14,
+					[51] = 3,
+					[99] = 12,
+					[68] = 13,
+					[48] = 0,
+					[69] = 14,
+				}
+
+				local tbl11 = {
+					v.I3,
+					v.T3,
+					v.t3,
+					v.a3,
+					"0",
+					v.y3,
+					v.od,
+					v.m3,
+					v.jd,
+					v.id,
+					v.Xd,
+					v.Wd,
+					v.dd,
+					v.Yd,
+					v.Md,
+					v.Ed,
+				}
+
+				local v49 = v.V
+				local tbl12 = {}
+				local n7 = (934481361 * -1785360703 + -1861365243) % 4294967296
+				local n8 = 128 + n7 % 128
+				local n9 = (934481361 * n7 + -1861365243) % 4294967296
+				local n10 = 1 + n9 % n8
+				local exitTo3 = nil
+				local v50, str3
+
+				while true do
+					if not (q_1 <= 0) then
+						exitTo3 = 1
+						break
+					else
+						if F_1 >= O_1 then
+							v50 = F_1
+							str3 = ""
+
+							while true do
+								if not (q_2 <= 0) then
+									if F_2 <= O_2 then
+										n9 = (934481361 * n9 + -1861365243) % 4294967296
+										str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+										continue
+									end
+
+									break
+								else
+									if F_2 >= O_2 then
+										n9 = (934481361 * n9 + -1861365243) % 4294967296
+										str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+										continue
+									end
+
+									break
+								end
+							end
+
+							v9(str3, 1, 64)
+
+							if v50 == n10 then
+								v49 = { v9(arg, 1, 64) }
+							end
+
+							continue
+						end
+
+						break
+					end
+				end
+
+				if exitTo3 == 1 then
+					if F_1 <= O_1 then
+						v50 = F_1
+
+						while true do
+							str3 = ""
+
+							while true do
+								if not (q_2 <= 0) then
+									if F_2 <= O_2 then
+										n9 = (934481361 * n9 + -1861365243) % 4294967296
+										str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+										continue
+									end
+
+									break
+								else
+									if F_2 >= O_2 then
+										n9 = (934481361 * n9 + -1861365243) % 4294967296
+										str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+										continue
+									end
+
+									break
+								end
+							end
+
+							v9(str3, 1, 64)
+
+							if v50 == n10 then
+								v49 = { v9(arg, 1, 64) }
+								local exitTo = nil
+
+								while true do
+									if not (q_1 <= 0) then
+										exitTo = 1
+										break
+									else
+										if F_1 >= O_1 then
+											v50 = F_1
+											str3 = ""
+
+											while true do
+												if not (q_2 <= 0) then
+													if F_2 <= O_2 then
+														n9 = (934481361 * n9 + -1861365243) % 4294967296
+														str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+														continue
+													end
+
+													break
+												else
+													if F_2 >= O_2 then
+														n9 = (934481361 * n9 + -1861365243) % 4294967296
+														str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+														continue
+													end
+
+													break
+												end
+											end
+
+											v9(str3, 1, 64)
+
+											if v50 == n10 then
+												v49 = { v9(arg, 1, 64) }
+											end
+
+											continue
+										end
+
+										break
+									end
+								end
+
+								if exitTo == 1 then
+									if F_1 <= O_1 then
+										v50 = F_1
+										continue
+									end
+									break
+								end
+
+								break
+							end
+
+							local exitTo2 = nil
+
+							while true do
+								if not (q_1 <= 0) then
+									exitTo2 = 1
+									break
+								else
+									if F_1 >= O_1 then
+										v50 = F_1
+										str3 = ""
+
+										while true do
+											if not (q_2 <= 0) then
+												if F_2 <= O_2 then
+													n9 = (934481361 * n9 + -1861365243) % 4294967296
+													str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+													continue
+												end
+
+												break
+											else
+												if F_2 >= O_2 then
+													n9 = (934481361 * n9 + -1861365243) % 4294967296
+													str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+													continue
+												end
+
+												break
+											end
+										end
+
+										v9(str3, 1, 64)
+
+										if v50 == n10 then
+											v49 = { v9(arg, 1, 64) }
+										end
+
+										continue
+									end
+
+									break
+								end
+							end
+
+							if exitTo2 == 1 then
+								if F_1 <= O_1 then
+									v50 = F_1
+									continue
+								end
+								break
+							end
+
+							break
+						end
+					end
+				end
+
+				while true do
+					local v51
+
+					if not (q_1 <= 0) then
+						if not (F_1 <= O_1) then
+							break
+						end
+						v51 = F_1
+					else
+						if not (F_1 >= O_1) then
+							break
+						end
+						v51 = F_1
+					end
+
+					local n11 = v51 * 2 + 1
+					local v52 = v49[n11]
+					local v53 = v49[n11 + 1]
+					if fn2(v52) then
+						return v.V
+					end
+
+					if fn2(v53) then
+						return v.V
+					end
+					tbl12[v51 + 1] = tbl10[v52] * 16 + tbl10[v53]
+				end
+
+				fn20(arg2, tbl12, arg3)
+				return upv7()
+			end
+		end
+
+		return v.V
+	end
+
+	return v42
+end
+
+-- lifted on its own (upvalues it uses come first in the parameter list)
+local function recovered_proto_p_1(...)
+	local v2 = nil --[[ read through an unresolved table ]]
+	local v3 = nil --[[ read through an unresolved table ]]
+	local v4 = nil --[[ read through an unresolved table ]]
+	local v5 = nil --[[ read through an unresolved table ]]
+	local v6 = nil --[[ read through an unresolved table ]]
+	local v7 = nil --[[ read through an unresolved table ]]
+	local v8 = nil --[[ read through an unresolved table ]]
+	local v9 = nil --[[ read through an unresolved table ]]
+
+	return ({
+		U = getmetatable,
+		U3 = bit32.rshift,
+		Z = "status",
+		H3 = "getinfo",
+		O = typeof,
+		u3 = "typeof",
+		F = setfenv,
+		N3 = bit32,
+		W3 = "setmetatable",
+		I3 = "a",
+		M3 = "pack",
+		w = "table",
+		J = "rep",
+		m3 = "f",
+		d3 = error,
+		Y = "match",
+		f = rawget,
+		I = "lastlinedefined",
+		r3 = "tostring",
+		Z3 = "string",
+		E3 = "insert",
+		n = "byte",
+		p3 = "wrap",
+		C = table,
+		Q = "create",
+		L3 = "select",
+		X3 = "getmetatable",
+		j3 = "'setfenv' cannot change environment of given object",
+		D3 = math,
+		Q3 = loadstring,
+		m = assert,
+		R = true,
+		E = coroutine,
+		B = pcall,
+		q = type,
+		r = "isyieldable",
+		Xd = "3",
+		j = getfenv,
+		a3 = "1",
+		u = "unpack",
+		_3 = "concat",
+		p = false,
+		z3 = "next",
+		id = "d",
+		x = "",
+		R3 = "info",
+		b = rawset,
+		_ = setmetatable,
+		G = "=[C]",
+		h3 = bit32.bnot,
+		od = "8",
+		K3 = "XTgkWGvEM",
+		M = select,
+		X = tostring,
+		g = debug,
+		v3 = unpack,
+		Yd = "4",
+		n3 = "type",
+		B3 = "sub",
+		A3 = ".?",
+		K = "source",
+		V3 = "error",
+		k = "char",
+		c = "namewhat",
+		f3 = bit32.bxor,
+		i = string,
+		e = tonumber,
+		h = "The debug library is required on Luau platforms. Please open a support ticket.",
+		jd = "e",
+		O3 = "rawset",
+		dd = "7",
+		S = "currentline",
+		l3 = "<I",
+		Ed = "b",
+		a = "what",
+		y = "C",
+		F3 = "rawget",
+		d = "format",
+		v = "resume",
+		e3 = "assert",
+		c3 = "Your Lua environment does not support load or loadstring, therefore you are unable to use Luraph's 'LPH_NO_UPVALUES' macro.",
+		Md = "2",
+		k3 = "pcall",
+		g3 = bit32.band,
+		G3 = "Luraph",
+		A = "short_src",
+		s = "close",
+		Wd = "6",
+		W = "gmatch",
+		S3 = "function",
+		x3 = ".",
+		T = "nparams",
+		t3 = "5",
+		Y3 = "tonumber",
+		L = "running",
+		o = function(arg)
+			local j = arg.j
+			local i = arg.i
+			local x = arg.X
+			local v10 = i[arg.W]
+			local v11 = i[arg.d]
+			local v12 = i[arg.Y]
+			local m = arg.M
+			local e = arg.E
+			local v13 = e[arg.r]
+			local o = arg.O
+			local f = arg.F
+			local v14 = i[arg.H]
+			local v15 = e[arg.L]
+			local e2 = arg.e
+			local v16 = i[arg.k]
+			local v17 = i[arg.n]
+			local v18 = i[arg.z]
+			local tbl = {}
+			local c = arg.C
+			local sub = i.sub
+			local v19 = i[arg.J]
+			local v20 = i[arg.u]
+			local b = arg.B
+			local v21 = e[arg.Q]
+			local concat = c.concat
+			local v22 = arg._
+			local v23 = e[arg.v]
+			local tbl2 = { [arg.p] = arg.R, [true] = arg.p }
+			local m2 = arg.m
+			local v24 = e[arg.Z]
+			local v25 = e[arg.P]
+			local v26 = e[arg.s]
+			local wrap = e.wrap
+			local q = arg.q
+			local f2 = arg.f
+			local v27 = m2(arg.g, arg.h)
+
+			local function fn()
+				return tbl2[false]
+			end
+
+			local info = v27.info
+			local v28 = v27[arg.N]
+
+			local function fn2(arg2)
+				return not tbl2[not arg2]
+			end
+
+			local function fn3()
+				local function fn4()
+					local byte = string.byte
+					local str = string.rep(" ", 8)
+
+					local function fn5(arg2, arg3)
+						local n = 1
+						local n2 = 0
+
+						while arg2 > 0 do
+							if arg3 > 0 then
+								local n3 = arg2 % 2
+								local n4 = arg3 % 2
+
+								if n3 ~= n4 then
+									n2 += n
+								end
+
+								arg2 = (arg2 - n3) / 2
+								arg3 = (arg3 - n4) / 2
+								n *= 2
+								continue
+							end
+
+							break
+						end
+
+						if arg2 < arg3 then
+							arg2 = arg3
+						end
+
+						while arg2 > 0 do
+							local n3 = arg2 % 2
+
+							if n3 > 0 then
+								n2 += n
+							end
+
+							arg2 = (arg2 - n3) / 2
+							n *= 2
+						end
+
+						return n2
+					end
+
+					local function fn6(arg2, arg3, arg4)
+						if arg4 then
+							local n = arg2 / 2 ^ (arg3 - 1) % 2 ^ (arg4 - 1 - arg3 - 1 + 1)
+							return n - n % 1
+						end
+						local n = 2 ^ (arg3 - 1)
+						local flag = arg2 % (n + n) >= n
+
+						if flag then
+							flag = 1
+						end
+
+						return flag or 0
+					end
+
+					local function fn7()
+						local v29, v30, v31, v32 = byte(str, 1, 4)
+						return fn5(v32, 64) * 16777216 + fn5(v31, 32) * 65536 + fn5(v30, 16) * 256 + fn5(v29, 8)
+					end
+
+					local function fn8()
+						local v29 = fn7()
+						local v30 = fn7()
+						local n = 1
+						local n2 = fn6(v30, 1, 20) * 4294967296 + v29
+						local n3 = fn6(v30, 21, 31)
+						local n4 = -1 ^ fn6(v30, 32)
+
+						if n3 ~= 0 then
+							if n3 == 2047 then
+								local flag = n2 == 0
+
+								if flag then
+									flag = n4 * 1 / 0
+								end
+
+								return flag or n4 * 0 / 0
+							end
+						else
+							if n2 == 0 then
+								return n4 * 0
+							end
+							n3 = 1
+							n = 0
+						end
+
+						return n4 * 2 ^ (n3 - 1023) * (n + n2 / 4503599627370496)
+					end
+
+					local function fn9()
+						local n = 1
+						local v29 = fn7()
+						local tbl3, v30, v31, v32, v33, v34, v35
+
+						if not (1 <= 0) then
+							if n <= v29 then
+								while true do
+									tbl3 = {}
+
+									while true do
+										if not (q_2 <= 0) then
+											if not (F_2 <= O_2) then
+												break
+											end
+										elseif not (F_2 >= O_2) then
+											break
+										end
+
+										v30 = fn5
+										tbl3[fn5(fn7(), fn7())] = v30(fn7(), fn7())
+										v31 = fn5
+										tbl3[fn5(fn7(), fn7())] = v31(fn7(), fn7())
+									end
+
+									fn7()
+
+									while true do
+										if not (q_2 <= 0) then
+											if not (F_2 <= O_2) then
+												break
+											end
+										elseif not (F_2 >= O_2) then
+											break
+										end
+
+										while true do
+											if not (q_3 <= 0) then
+												if not (F_3 <= O_3) then
+													break
+												end
+											elseif not (F_3 >= O_3) then
+												break
+											end
+
+											v32 = fn8()
+
+											if v32 then
+												v32 = fn7()
+											end
+
+											v33 = tbl3[fn8()] or fn5(fn8(), fn8())
+											tbl3[v32] = v33
+											v34 = fn7()
+											v35 = fn8()
+
+											if v35 then
+												v35 = fn8()
+											end
+
+											tbl3[v34] = v35
+											tbl3[fn6(fn8(), fn7())] = { fn8(), fn7() }
+										end
+									end
+								end
+							end
+						elseif n >= v29 then
+							while true do
+								tbl3 = {}
+
+								while true do
+									if not (q_2 <= 0) then
+										if not (F_2 <= O_2) then
+											break
+										end
+									elseif not (F_2 >= O_2) then
+										break
+									end
+
+									v30 = fn5
+									tbl3[fn5(fn7(), fn7())] = v30(fn7(), fn7())
+									v31 = fn5
+									tbl3[fn5(fn7(), fn7())] = v31(fn7(), fn7())
+								end
+
+								fn7()
+
+								while true do
+									if not (q_2 <= 0) then
+										if not (F_2 <= O_2) then
+											break
+										end
+									elseif not (F_2 >= O_2) then
+										break
+									end
+
+									while true do
+										if not (q_3 <= 0) then
+											if not (F_3 <= O_3) then
+												break
+											end
+										elseif not (F_3 >= O_3) then
+											break
+										end
+
+										v32 = fn8()
+
+										if v32 then
+											v32 = fn7()
+										end
+
+										v33 = tbl3[fn8()] or fn5(fn8(), fn8())
+										tbl3[v32] = v33
+										v34 = fn7()
+										v35 = fn8()
+
+										if v35 then
+											v35 = fn8()
+										end
+
+										tbl3[v34] = v35
+										tbl3[fn6(fn8(), fn7())] = { fn8(), fn7() }
+									end
+								end
+							end
+						end
+
+						return fn5(fn8(), fn7())
+					end
+
+					while fn9() do
+						fn9()
+					end
+				end
+
+				fn4()
+				LPH_CRASH()
+			end
+
+			local u = arg.U
+
+			local function fn4(arg2)
+				if fn2(arg2) then
+					fn3()
+				end
+			end
+
+			local function fn5(arg2)
+				if fn(arg2) then
+					fn3()
+				end
+			end
+
+			local function fn6(arg2, arg3)
+				if fn2(arg2) then
+					if arg2 == nil then
+						if fn2(arg3) then
+							if arg3 == arg.V then
+								return arg.R
+							end
+						end
+
+						return arg.p
+					end
+				end
+
+				tbl[arg2] = arg.R
+				local v29 = tbl[arg3]
+				tbl[arg2] = arg.V
+				return v29
+			end
+
+			local function fn7(arg2, arg3)
+				return not fn6(arg2, arg3)
+			end
+
+			local function fn8(arg2, arg3)
+				if fn7(arg2, arg3) then
+					fn3()
+				end
+			end
+
+			local function fn9(arg2, arg3)
+				if fn6(arg2, arg3) then
+					fn3()
+				end
+			end
+
+			local function fn10()
+				error("devirt: needs a constant that is not decoded yet (at 0:8)")
+			end
+
+			local function fn11(arg2)
+				fn4(arg2)
+				local v29 = fn8
+				local w = arg.w
+				local v30 = q(arg2)
+				v29(w, v30)
+				local v31 = fn8
+				local v32 = arg.V
+				local v33 = u(arg2)
+				v31(v32, v33)
+				b(v22, arg2, arg.V)
+			end
+
+			local b2 = arg.b
+
+			local function fn12(arg2)
+				local n = 2166136261
+				local tbl3 = { v17(arg2, 1, -1) }
+
+				while true do
+					local v29, v30, n2
+
+					if not (q_1 <= 0) then
+						if F_1 <= O_1 then
+							v29 = F_1
+
+							while true do
+								v30 = bit32.bxor(n, tbl3[v29])
+
+								if not (v30 < 134217728) then
+									n2 = v30 % 65536
+									n = (((v30 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+									local exitTo = nil
+
+									while true do
+										if not (q_1 <= 0) then
+											exitTo = 1
+											break
+										else
+											if F_1 >= O_1 then
+												v29 = F_1
+												v30 = bit32.bxor(n, tbl3[v29])
+
+												if not (v30 < 134217728) then
+													n2 = v30 % 65536
+													n = (((v30 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+												else
+													n = v30 * 16777619 % 4294967296
+												end
+
+												continue
+											end
+
+											break
+										end
+									end
+
+									if exitTo == 1 then
+										if F_1 <= O_1 then
+											v29 = F_1
+											continue
+										end
+									end
+
+									break
+								else
+									n = v30 * 16777619 % 4294967296
+									local exitTo2 = nil
+
+									while true do
+										if not (q_1 <= 0) then
+											exitTo2 = 1
+											break
+										else
+											if F_1 >= O_1 then
+												v29 = F_1
+												v30 = bit32.bxor(n, tbl3[v29])
+
+												if not (v30 < 134217728) then
+													n2 = v30 % 65536
+													n = (((v30 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+												else
+													n = v30 * 16777619 % 4294967296
+												end
+
+												continue
+											end
+
+											break
+										end
+									end
+
+									if exitTo2 == 1 then
+										if F_1 <= O_1 then
+											v29 = F_1
+											continue
+										end
+									end
+
+									break
+								end
+							end
+						end
+
+						return n
+					else
+						if F_1 >= O_1 then
+							v29 = F_1
+							v30 = bit32.bxor(n, tbl3[v29])
+
+							if not (v30 < 134217728) then
+								n2 = v30 % 65536
+								n = (((v30 - n2) / 65536 * 403 + n2 * 256) * 65536 + n2 * 403) % 4294967296
+							else
+								n = v30 * 16777619 % 4294967296
+							end
+
+							continue
+						end
+
+						break
+					end
+				end
+
+				return n
+			end
+
+			local tbl3 = {}
+			local o3 = arg.o3
+
+			local function fn13(arg2, arg3)
+				if fn(arg2) then
+					local v29 = fn8
+					local v30 = q(arg2)
+					v29("function", v30)
+					fn10(arg.j3, f, arg2, tbl3)
+					local v31, v32, v33, v34, v35, v36 = info(arg2, arg.i3)
+					fn8("[C]", v31)
+					fn8(-1, v32)
+					fn8(0, v34)
+					fn8(arg.R, v35)
+					fn8(arg2, v36)
+
+					if arg3 then
+						fn8(arg3, v33)
+					end
+				end
+			end
+
+			fn13(u, arg.X3)
+			fn13(v22, arg.W3)
+			local d3 = arg.d3
+			fn13(e2, arg.Y3)
+			local v29 = i[arg.M3]
+			local v30 = c[arg.E3]
+			fn13(x, arg.r3)
+			fn13(b2, arg.O3)
+			fn13(f2, arg.F3)
+			fn13(m, arg.L3)
+			fn13(o3, "xpcall")
+			fn13(m2, arg.e3)
+			fn13(d3, arg.V3)
+			local v31 = next
+			fn13(b, arg.k3)
+			fn13(q, arg.n3)
+			fn13(v31, arg.z3)
+			fn13(j, arg.C3)
+			fn13(f, arg.J3)
+			fn13(o, arg.u3)
+			fn13(v10, arg.W)
+			fn13(v11, arg.d)
+			fn13(v12, arg.Y)
+			fn13(v14, arg.H)
+			fn13(v16, arg.k)
+			fn13(v17, arg.n)
+			fn13(v18, arg.z)
+			fn13(sub, arg.B3)
+			local q3 = arg.Q3
+			fn13(v19, arg.J)
+			fn13(v20, "unpack")
+			fn13(v29, arg.M3)
+			fn13(concat, arg._3)
+			fn13(v30, arg.E3)
+			fn13(v13, arg.r)
+			fn13(v15, arg.L)
+			local v32 = arg.v3
+			fn13(v21, arg.Q)
+			fn13(v23, arg.v)
+			fn13(v24, "status")
+			fn13(v25, arg.P)
+			fn13(v26, arg.s)
+			fn13(wrap, arg.p3)
+			fn13(v32, arg.u)
+			fn13(info, arg.R3)
+			local str = "traceback"
+			fn13(v28, str)
+			fn13(q3)
+			local tbl4 = {}
+
+			local v33 = wrap(function()
+				v25(1862991465)
+				v25(2074677909)
+			end)
+
+			fn8(v33(), 1862991465)
+			fn8(v33(), 2074677909)
+
+			local function fn14(arg2)
+				return (info(arg2 + 1, arg.m3))
+			end
+
+			local function fn15(arg2)
+				local v34 = fn(arg2)
+
+				if v34 then
+					local function fn16()
+						fn8(fn14(1), v34)
+						fn8(fn14(2), arg2)
+						fn8(fn14(3), o3)
+						fn8(fn14(4), str)
+						error("devirt: needs a constant that is not decoded yet (at 0:34)")
+					end
+
+					error("devirt: needs a constant that is not decoded yet (at 0:16)")
+				end
+			end
+
+			fn15(j, -22845)
+			fn15(f, -15079)
+			fn15(u)
+			fn15(v22)
+			fn15(e2)
+			fn15(x)
+			fn15(b2)
+			fn15(f2)
+			fn15(m2)
+			fn15(q)
+			local tbl5 = { 11, [6] = 8, 9 }
+			fn15(v31)
+			local tbl6 = {}
+			fn15(o)
+			fn15(v10)
+			fn15(v11)
+			fn15(v12)
+			fn15(v14)
+			fn15(v17)
+			fn15(v18)
+			fn15(v18)
+			fn15(v19)
+			fn15(v16, arg.V)
+			fn15(v20)
+			fn15(v29)
+			fn15(concat)
+			fn15(v30)
+			fn15(v21)
+			fn15(v23)
+
+			local tbl7 = {
+				1,
+				5,
+				9,
+				13,
+				2,
+				6,
+				10,
+				14,
+				3,
+				7,
+				11,
+				15,
+				4,
+				8,
+				12,
+				16,
+				1,
+				6,
+				11,
+				16,
+				2,
+				7,
+				12,
+				13,
+				3,
+				8,
+				9,
+				14,
+				4,
+				5,
+				10,
+				15,
+			}
+
+			fn15(v24)
+			fn15(v26)
+			fn15(wrap)
+			fn15(v32)
+			fn15(info)
+			fn15(q3)
+			local count = 0
+			local n = 0
+
+			local tbl8 = {
+				[793184576] = 292,
+				[3861131734] = 146,
+				[3354470532] = 146,
+				[1478062762] = 584,
+				[156436828] = 584,
+				[3105969070] = 584,
+				[487225279] = 146,
+				[729126048] = 584,
+				[1349353498] = 584,
+				[2320936847] = 584,
+				[3796537724] = 584,
+				[3011115676] = 584,
+				[1123411596] = 584,
+				[343037766] = 584,
+				[3167590236] = 584,
+				[3966264704] = 584,
+				[2204223454] = 584,
+				[2487148819] = 146,
+				[1267142689] = 584,
+				[3002643562] = 584,
+				[48342080] = 584,
+				[3804149269] = 584,
+				[1642754488] = 292,
+				[8527074] = 584,
+			}
+
+			j()
+			local v34 = table.pack(F_1())
+
+			if v34[1] then
+				local v35 = v34[2]
+				local exitTo = nil
+				local z3, v36
+
+				while true do
+					z3 = arg.Z3
+					v36 = q(v35)
+
+					if fn6(z3, v36) then
+						exitTo = 1
+						break
+					else
+						local v37 = table.pack(F_1())
+						if v37[1] then
+							v35 = v37[2]
+							continue
+						end
+						break
+					end
+				end
+
+				if exitTo == 1 then
+					local exitTo3, exitTo2, n2, exitTo5, exitTo4
+
+					if not (#v35 < 20) then
+						exitTo3 = nil
+
+						while true do
+							local v37 = table.pack(F_1())
+
+							if v37[1] then
+								v35 = v37[2]
+								exitTo2 = nil
+
+								while true do
+									z3 = arg.Z3
+									v36 = q(v35)
+
+									if fn6(z3, v36) then
+										exitTo2 = 1
+										break
+									else
+										local v38 = table.pack(F_1())
+										if v38[1] then
+											v35 = v38[2]
+											continue
+										end
+										break
+									end
+								end
+
+								if exitTo2 == 1 then
+									if not (#v35 < 20) then
+										continue
+									else
+										exitTo3 = 1
+										break
+									end
+								end
+
+								break
+							else
+								break
+							end
+						end
+
+						if exitTo3 == 1 then
+							n2 = tbl8[fn12(v35)] or 0
+							n += n2
+							count += 1
+
+							if not (count > 50) then
+								exitTo5 = nil
+
+								while true do
+									local v37 = table.pack(F_1())
+
+									if v37[1] then
+										v35 = v37[2]
+										exitTo4 = nil
+
+										while true do
+											z3 = arg.Z3
+											v36 = q(v35)
+
+											if fn6(z3, v36) then
+												exitTo4 = 1
+												break
+											else
+												local v38 = table.pack(F_1())
+												if v38[1] then
+													v35 = v38[2]
+													continue
+												end
+												break
+											end
+										end
+
+										if exitTo4 == 1 then
+											if not (#v35 < 20) then
+												exitTo5 = 1
+												break
+											else
+												n2 = tbl8[fn12(v35)] or 0
+												n += n2
+												count += 1
+												if not (count > 50) then
+													continue
+												end
+											end
+										end
+
+										break
+									else
+										break
+									end
+								end
+
+								if exitTo5 == 1 then
+									while true do
+										exitTo3 = nil
+
+										while true do
+											local v37 = table.pack(F_1())
+
+											if v37[1] then
+												v35 = v37[2]
+												exitTo2 = nil
+
+												while true do
+													z3 = arg.Z3
+													v36 = q(v35)
+
+													if fn6(z3, v36) then
+														exitTo2 = 1
+														break
+													else
+														local v38 = table.pack(F_1())
+														if v38[1] then
+															v35 = v38[2]
+															continue
+														end
+														break
+													end
+												end
+
+												if exitTo2 == 1 then
+													if not (#v35 < 20) then
+														continue
+													else
+														exitTo3 = 1
+														break
+													end
+												end
+
+												break
+											else
+												break
+											end
+										end
+
+										if exitTo3 == 1 then
+											n2 = tbl8[fn12(v35)] or 0
+											n += n2
+											count += 1
+
+											if not (count > 50) then
+												exitTo5 = nil
+
+												while true do
+													local v37 = table.pack(F_1())
+
+													if v37[1] then
+														v35 = v37[2]
+														exitTo4 = nil
+
+														while true do
+															z3 = arg.Z3
+															v36 = q(v35)
+
+															if fn6(z3, v36) then
+																exitTo4 = 1
+																break
+															else
+																local v38 = table.pack(F_1())
+																if v38[1] then
+																	v35 = v38[2]
+																	continue
+																end
+																break
+															end
+														end
+
+														if exitTo4 == 1 then
+															if not (#v35 < 20) then
+																exitTo5 = 1
+																break
+															else
+																n2 = tbl8[fn12(v35)] or 0
+																n += n2
+																count += 1
+																if not (count > 50) then
+																	continue
+																end
+															end
+														end
+
+														break
+													else
+														break
+													end
+												end
+
+												if exitTo5 == 1 then
+													continue
+												end
+											end
+										end
+
+										break
+									end
+								end
+							end
+						end
+					else
+						n2 = tbl8[fn12(v35)] or 0
+						n += n2
+						count += 1
+
+						if not (count > 50) then
+							exitTo5 = nil
+
+							while true do
+								local v37 = table.pack(F_1())
+
+								if v37[1] then
+									v35 = v37[2]
+									exitTo4 = nil
+
+									while true do
+										z3 = arg.Z3
+										v36 = q(v35)
+
+										if fn6(z3, v36) then
+											exitTo4 = 1
+											break
+										else
+											local v38 = table.pack(F_1())
+											if v38[1] then
+												v35 = v38[2]
+												continue
+											end
+											break
+										end
+									end
+
+									if exitTo4 == 1 then
+										if not (#v35 < 20) then
+											exitTo5 = 1
+											break
+										else
+											n2 = tbl8[fn12(v35)] or 0
+											n += n2
+											count += 1
+											if not (count > 50) then
+												continue
+											end
+										end
+									end
+
+									break
+								else
+									break
+								end
+							end
+
+							if exitTo5 == 1 then
+								while true do
+									exitTo3 = nil
+									local exitTo6 = nil
+
+									while true do
+										local v37 = table.pack(F_1())
+
+										if v37[1] then
+											v35 = v37[2]
+											exitTo2 = nil
+
+											while true do
+												z3 = arg.Z3
+												v36 = q(v35)
+
+												if fn6(z3, v36) then
+													exitTo2 = 1
+													break
+												else
+													local v38 = table.pack(F_1())
+													if v38[1] then
+														v35 = v38[2]
+														continue
+													end
+													break
+												end
+											end
+
+											if exitTo2 == 1 then
+												if #v35 < 20 then
+													exitTo6 = 2
+													break
+												end
+											else
+												exitTo6 = 1
+												break
+											end
+										else
+											break
+										end
+									end
+
+									if exitTo6 == 1 then
+										if exitTo3 == 1 then
+											n2 = tbl8[fn12(v35)] or 0
+											n += n2
+											count += 1
+
+											if not (count > 50) then
+												exitTo5 = nil
+
+												while true do
+													local v37 = table.pack(F_1())
+
+													if v37[1] then
+														v35 = v37[2]
+														exitTo4 = nil
+
+														while true do
+															z3 = arg.Z3
+															v36 = q(v35)
+
+															if fn6(z3, v36) then
+																exitTo4 = 1
+																break
+															else
+																local v38 = table.pack(F_1())
+																if v38[1] then
+																	v35 = v38[2]
+																	continue
+																end
+																break
+															end
+														end
+
+														if exitTo4 == 1 then
+															if not (#v35 < 20) then
+																exitTo5 = 1
+																break
+															else
+																n2 = tbl8[fn12(v35)] or 0
+																n += n2
+																count += 1
+																if not (count > 50) then
+																	continue
+																end
+															end
+														end
+
+														break
+													else
+														break
+													end
+												end
+
+												if exitTo5 == 1 then
+													continue
+												end
+											end
+										end
+									elseif exitTo6 == 2 then
+										exitTo3 = 1
+
+										if exitTo3 == 1 then
+											n2 = tbl8[fn12(v35)] or 0
+											n += n2
+											count += 1
+
+											if not (count > 50) then
+												exitTo5 = nil
+
+												while true do
+													local v37 = table.pack(F_1())
+
+													if v37[1] then
+														v35 = v37[2]
+														exitTo4 = nil
+
+														while true do
+															z3 = arg.Z3
+															v36 = q(v35)
+
+															if fn6(z3, v36) then
+																exitTo4 = 1
+																break
+															else
+																local v38 = table.pack(F_1())
+																if v38[1] then
+																	v35 = v38[2]
+																	continue
+																end
+																break
+															end
+														end
+
+														if exitTo4 == 1 then
+															if not (#v35 < 20) then
+																exitTo5 = 1
+																break
+															else
+																n2 = tbl8[fn12(v35)] or 0
+																n += n2
+																count += 1
+																if not (count > 50) then
+																	continue
+																end
+															end
+														end
+
+														break
+													else
+														break
+													end
+												end
+
+												if exitTo5 == 1 then
+													continue
+												end
+											end
+										end
+									elseif exitTo3 == 1 then
+										n2 = tbl8[fn12(v35)] or 0
+										n += n2
+										count += 1
+
+										if not (count > 50) then
+											exitTo5 = nil
+
+											while true do
+												local v37 = table.pack(F_1())
+
+												if v37[1] then
+													v35 = v37[2]
+													exitTo4 = nil
+
+													while true do
+														z3 = arg.Z3
+														v36 = q(v35)
+
+														if fn6(z3, v36) then
+															exitTo4 = 1
+															break
+														else
+															local v38 = table.pack(F_1())
+															if v38[1] then
+																v35 = v38[2]
+																continue
+															end
+															break
+														end
+													end
+
+													if exitTo4 == 1 then
+														if not (#v35 < 20) then
+															exitTo5 = 1
+															break
+														else
+															n2 = tbl8[fn12(v35)] or 0
+															n += n2
+															count += 1
+															if not (count > 50) then
+																continue
+															end
+														end
+													end
+
+													break
+												else
+													break
+												end
+											end
+
+											if exitTo5 == 1 then
+												continue
+											end
+										end
+									end
+
+									break
+								end
+							end
+						end
+					end
+				end
+
+				if n >= 584 then
+					fn3()
+				end
+			end
+
+			local v35, v36 = b(m2, arg.p)
+
+			if not v35 then
+				if v36 then
+					local z3 = arg.Z3
+
+					if q(v36) ~= z3 then
+						fn3()
+					end
+				else
+					fn3()
+				end
+			else
+				fn3()
+			end
+
+			local v37, v38 = b(v3)
+			local v39, v40 = b(v4)
+			local v41, v42 = b(v5)
+
+			if v37 then
+				fn3()
+			end
+
+			if v39 then
+				fn3()
+			end
+
+			if v41 then
+				fn3()
+			end
+
+			local function fn16(arg2)
+				local v43 = v12(arg2, arg.P3)
+				local v44 = arg.V
+				local v45 = v10(arg2, arg.P3)()
+				local v46, v47 = v14(arg2, arg.P3)
+
+				if not v46 then
+					fn3()
+				end
+
+				if not v47 then
+					fn3()
+				end
+
+				local v48 = sub(arg2, v46 + 1, v47 - 1)
+				local v49 = v16(v17(arg2, v46 + 1, v47 - 1))
+
+				v18(arg2, arg.P3, function(arg3)
+					v44 = arg3
+				end)
+
+				if not v43 then
+					fn3()
+				end
+
+				if not v45 then
+					fn3()
+				end
+
+				if not v48 then
+					fn3()
+				end
+
+				if not v49 then
+					fn3()
+				end
+
+				local n2 = v45 + 0
+
+				if not v44 then
+					fn3()
+				end
+
+				local n3 = v43 + 0
+				local n4 = v48 + 0
+				fn8(v43, v45)
+				local n5 = v49 + 0
+				fn8(v45, v48)
+				fn8(v48, v49)
+				fn8(v49, v44)
+				fn8(n3, n2)
+				fn8(n2, n4)
+				fn8(n4, n5)
+				fn8(n5, v44 + 0)
+				return n3
+			end
+
+			local v43 = fn16(v38)
+			local v44 = fn16(v40)
+			local v45 = fn16(v42)
+			fn8(v43, v44)
+			fn8(v44, v45)
+			fn8(v45, v43)
+			fn11(nil --[[ the caller's registers ]])
+			v22(v39, arg.V)
+			fn4(v9)
+			fn8(arg.w, q(v9))
+			fn8(9, #v9)
+			local n2 = 1
+
+			while true do
+				fn8(arg.s3, q(v9[n2]))
+
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						n2 = F_1
+						continue
+					end
+					break
+				else
+					if F_1 >= O_1 then
+						n2 = F_1
+						continue
+					end
+					break
+				end
+			end
+
+			local v46 = v9[7]
+			local n3 = 1779125526 + arg.q3(v9[8] + v9[1] - v9[9], 8) - v46 + v9[4]
+
+			while true do
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						v6()
+						continue
+					end
+					break
+				else
+					if F_1 >= O_1 then
+						v6()
+						continue
+					end
+					break
+				end
+			end
+
+			local v47 = v9[1]
+			local v48 = v9[5]
+			local n4 = -333447162 + arg.q3(arg.f3(arg.g3(v9[4], v9[6]), v47) + v48 + v9[8], 20)
+
+			while true do
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						v7()
+						continue
+					end
+					break
+				else
+					if F_1 >= O_1 then
+						v7()
+						continue
+					end
+					break
+				end
+			end
+
+			local h3 = arg.h3
+			local band = arg.N3.band
+			local u3 = arg.U3
+			local flag = v9[2] - v9[9] >= v9[1]
+
+			if flag then
+				flag = v9[8]
+			end
+
+			local v49 = band(u3(flag or v9[5], 31), v9[5])
+			local n5 = -4294967286 + h3(v49)
+
+			while true do
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						v8()
+						continue
+					end
+					break
+				else
+					if F_1 >= O_1 then
+						v8()
+						continue
+					end
+					break
+				end
+			end
+
+			local v50 = v2()
+			local v51 = nil
+			local v52 = nil
+			local n6 = 93
+
+			while true do
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						tbl4[bit32.bxor(n6, 160)] = v16(n6)
+						n6 = (121 * n6 + 125) % 256
+						continue
+					end
+
+					break
+				else
+					if F_1 >= O_1 then
+						tbl4[bit32.bxor(n6, 160)] = v16(n6)
+						n6 = (121 * n6 + 125) % 256
+						continue
+					end
+
+					break
+				end
+			end
+
+			local function fn17(arg2)
+				local n7 = arg2[1]
+				local v53 = arg2[2]
+
+				if v53 ~= 36 then
+					if v53 ~= 51 then
+						if v53 == 246 then
+							if n7 ~= 0 then
+								n7 = -n7
+							end
+						elseif v53 == 221 then
+							if n7 ~= 0 then
+								n7 = -n7
+							end
+						end
+					elseif v17(n7, 1, 1) ~= 0 then
+						local n8 = #n7
+						local n9 = (121 * v17(n7, 2, 2) + 125) % 256
+
+						if not (n8 >= 600) then
+							local x2 = arg.x
+
+							while true do
+								local v54
+
+								if not (q_1 <= 0) then
+									if F_1 <= O_1 then
+										v54 = F_1
+										x2 ..= tbl4[bit32.bxor(v17(n7, v54), n9)]
+										n9 = (121 * n9 + 125) % 256
+										continue
+									end
+
+									break
+								else
+									if F_1 >= O_1 then
+										v54 = F_1
+										x2 ..= tbl4[bit32.bxor(v17(n7, v54), n9)]
+										n9 = (121 * n9 + 125) % 256
+										continue
+									end
+
+									break
+								end
+							end
+
+							n7 = x2
+						else
+							local tbl9 = {}
+
+							while true do
+								local v54, n10
+
+								if not (q_1 <= 0) then
+									if F_1 <= O_1 then
+										v54 = F_1
+										n10 = v54 - 2
+										tbl9[n10] = tbl4[bit32.bxor(v17(n7, v54), n9)]
+										n9 = (121 * n9 + 125) % 256
+										continue
+									end
+
+									break
+								else
+									if F_1 >= O_1 then
+										v54 = F_1
+										n10 = v54 - 2
+										tbl9[n10] = tbl4[bit32.bxor(v17(n7, v54), n9)]
+										n9 = (121 * n9 + 125) % 256
+										continue
+									end
+
+									break
+								end
+							end
+
+							local n10 = #tbl9
+
+							while n10 > 1 do
+								local count2 = 1
+								local n11 = 1
+								local n12 = n10 - 1
+
+								while n11 <= n12 do
+									tbl9[count2] = tbl9[n11] .. tbl9[n11 + 1]
+									count2 += 1
+									n11 += 2
+								end
+
+								if n11 == n10 then
+									tbl9[count2] = tbl9[n11]
+									count2 += 1
+								end
+
+								n10 = count2 - 1
+							end
+
+							n7 = tbl9[1]
+						end
+					else
+						n7 = sub(n7, 2)
+					end
+				else
+					n7 = not n7
+				end
+
+				while true do
+					local v54, v55, v56, v57
+
+					if not (q_1 <= 0) then
+						if F_1 <= O_1 then
+							v54 = F_1
+							v55 = arg2[v54]
+							v56 = arg2[v54 + 1]
+							v57 = arg2[v54 + 2]
+							v55[v57][v56] = n7
+							v55[tbl5[v57]][v56] = arg.V
+							continue
+						end
+
+						break
+					else
+						if F_1 >= O_1 then
+							v54 = F_1
+							v55 = arg2[v54]
+							v56 = arg2[v54 + 1]
+							v57 = arg2[v54 + 2]
+							v55[v57][v56] = n7
+							v55[tbl5[v57]][v56] = arg.V
+							continue
+						end
+
+						break
+					end
+				end
+			end
+
+			local tbl9 = { [arg.w3] = function(arg2, key)
+				local v53 = arg2[0][key]
+
+				if v53 then
+					local v54 = v51[v53]
+					v51[v53] = arg.V
+					fn17(v54)
+					return arg2[key]
+				end
+
+				fn3()
+			end }
+
+			for _, value in v52, nil do
+				local v53 = value[2]
+				local v54 = value[6]
+				local v55 = value[1]
+				v53[0] = value[9]
+				v54[0] = value[8]
+				v55[0] = value[11]
+				v22(v53, tbl9)
+				v22(v54, tbl9)
+				v22(v55, tbl9)
+			end
+
+			local g3 = arg.G3
+			local v53 = arg.V
+
+			local v54, v55 = b(q3, v11(arg.b3, [[
+
+				 .@%(/*,.......      ...,,*/(#%&@@.
+			 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.
+		   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.
+		 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,
+		#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%
+	   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %
+	  /  &@@@@@@@@(%@# *&&*&@@@@#/&@@@@/%%.,%@@@@@@@%/@@&(,  ,,,...  *%@@@# *
+	#  .&@@@@@@@@@@@,((%@@@@@#.    ,&@@#@@&* .&@@@@@&,.#@@@@/&@@%(@@@&(/,(&, /,
+ (/   (@&&&%&@@@&/, ,@#(@@@@,        #@@/,&@& /@@@@@,%#%@@@@@(     *@@@@@&,%%. .
+/  #/,#@@@&#(//#@@@/ %@@@&@@@(.    ,&@@(.*/*  %@@*   %@@@@@@%       (@@&(*...%&.
+ ///@@&,  (&@@#,   /@/ ,*&@@@@#&@@%#%((%@&* /@@@@@@&. #@@@#&@@@&%%@@@@@@&,/(*@/#
+%%.&@# .&@@@# /@@@@%&@@@&/.   ,/((/*,  ./&@@@@@@@@@@,*&(./%@@#*&@@@(#(....,&#*@/
+@%.&& .&@@@&*    /&@@@@@@@@@@@@@@@@&@@#/(%@@@@@@@@@@&,  (@@@@@@@@@@@@/,@@@@@#.&*
+&&,%% .&*    /@@@(.  ,(@@@@@&/(////#( /&@@@@@@@@@@@@@@@(  ,&@@@@@@@@&, (@@&*/@(/
+.%*#@( /@@@@( *@@@@@@/     *%@@@@@@@&.,@& ,#, .&@@@@@@# .#*%&/,#@@@@*   *@@&/*&*
+ .&/.#@@@@@@@,   *&@@%.,&@@&(,    ,(%@%&@@@@@@@@@(.*,  /@@@@@@@@@&,      %@@@@..
+@* .%@@@@@@@@(       .   (@@@@@@@@(       .*(%&@@@@@@@@@@@@&(,  ./.*@%   /@@% ./
+  @* .&@@@@@@&.             ./&@@@*.&@@@@@@@&, ,**,.    .,*(&(.%@@# %@*  ,@@% ,#
+	&, /@@@@@@*                    .#@@@@@@@@*.%@@@@@(,@@@@@@& ,%(.      .&@% ,#
+	  / *@@@@@#                                                           %@&.,#
+	  (( .&@@@@*                                                          #@&.,#
+	   .&. ,&@@@,                                                         (@&.,#
+		  #. .%@@* /@@/                                                   /@&.,(
+			./  #@%. %@&,,#,                                              /@@,./
+			  *(  #@%. . (@@@@@%/,                                        /@@,.*
+				//  %@&, *@@@@@@@@( (@%/.                                 #@@, (
+				  #* .&@@#. (@@@@&.*@@@@@@@@%. */.                  *..%*.&@@, /
+					@* .%@@@%, ,/ .@@@@@@@@@@,.%@@@@@% .&@@@* #@&..&@*,* %@@&. *
+					   /  *&@@@@%,   *(&@@@@&. #@@@@@* #@@@% (@@* ,.   /@@@@* (
+						 @#. .#@@@@@@&(,.                      .,*(%&@@@@@&..(
+							 &(.   ./%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@(. ((
+								  ,#/*.       ..,,,,,,,,....          ,/#
+
+]], arg.K3, arg.K3), g3, v53)
+
+			local fn18
+
+			if v54 then
+				if v55 then
+					local s3 = arg.S3
+
+					if q(v55) ~= s3 then
+						fn18 = function()
+							d3(arg.c3)
+						end
+					end
+				else
+					fn18 = function()
+						d3(arg.c3)
+					end
+				end
+			else
+				fn18 = function()
+					d3(arg.c3)
+				end
+			end
+
+			local str2 = arg.x3 .. v19(arg.A3, 63)
+
+			while true do
+				local v56
+
+				if not (q_1 <= 0) then
+					if F_1 <= O_1 then
+						v56 = F_1
+						tbl6[v56] = v16(v56)
+						continue
+					end
+
+					break
+				else
+					if F_1 >= O_1 then
+						v56 = F_1
+						tbl6[v56] = v16(v56)
+						continue
+					end
+
+					break
+				end
+			end
+
+			local function fn19(...)
+				-- unresolved native/runtime closure: closure maker did not return the VM closure
+				return nil
+			end
+
+			local function fn20(arg2, arg3, arg4)
+				local tbl10 = { 1634760805, 857760878, 2036477234, 1797285236, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+
+				while true do
+					local v56, n7, n8
+
+					if not (q_1 <= 0) then
+						if F_1 <= O_1 then
+							v56 = F_1
+							n7 = (v56 - 1) * 4 + 1
+							n8 = v56 + 4
+							tbl10[n8] = arg3[n7 + 3] * 16777216 + arg3[n7 + 2] * 65536 + arg3[n7 + 1] * 256 + arg3[n7]
+							continue
+						end
+
+						break
+					else
+						if F_1 >= O_1 then
+							v56 = F_1
+							n7 = (v56 - 1) * 4 + 1
+							n8 = v56 + 4
+							tbl10[n8] = arg3[n7 + 3] * 16777216 + arg3[n7 + 2] * 65536 + arg3[n7 + 1] * 256 + arg3[n7]
+							continue
+						end
+
+						break
+					end
+				end
+
+				while true do
+					local v56, n7, n8
+
+					if not (q_1 <= 0) then
+						if F_1 <= O_1 then
+							v56 = F_1
+							n7 = (v56 - 1) * 4 + 1
+							n8 = v56 + 13
+							tbl10[n8] = arg4[n7 + 3] * 16777216 + arg4[n7 + 2] * 65536 + arg4[n7 + 1] * 256 + arg4[n7]
+							continue
+						end
+
+						break
+					else
+						if F_1 >= O_1 then
+							v56 = F_1
+							n7 = (v56 - 1) * 4 + 1
+							n8 = v56 + 13
+							tbl10[n8] = arg4[n7 + 3] * 16777216 + arg4[n7 + 2] * 65536 + arg4[n7 + 1] * 256 + arg4[n7]
+							continue
+						end
+
+						break
+					end
+				end
+
+				if #arg2 / 64 % 1 > 0 then
+				end
+
+				local v56 = arg4[13]
+				local count2 = 0
+
+				return (v18(arg2, str2, function(arg5)
+					tbl10[13] = count2
+					count2 += 1
+					local tbl11 = {}
+
+					while true do
+						local v57
+
+						if not (q_1 <= 0) then
+							if F_1 <= O_1 then
+								v57 = F_1
+								tbl11[v57] = tbl10[v57]
+								continue
+							end
+
+							break
+						else
+							if F_1 >= O_1 then
+								v57 = F_1
+								tbl11[v57] = tbl10[v57]
+								continue
+							end
+
+							break
+						end
+					end
+
+					local n7 = #arg5
+					local x2 = arg.x
+					fn19(tbl11, v56)
+
+					while true do
+						local v57, n8, n9, n10, str3, n11
+
+						if not (q_1 <= 0) then
+							if F_1 <= O_1 then
+								v57 = F_1
+
+								while true do
+									n8 = (v57 - 1) / 4 + 1
+									n9 = n7 - v57 + 1
+									n10 = 256 ^ n9
+
+									if n9 > 4 then
+										n9 = 4
+									end
+
+									str3 = arg.l3 .. n9
+									n11 = tbl11[n8] + tbl10[n8]
+									x2 ..= v29(str3, bit32.bxor(v20(str3, arg5, v57), n11) % n10)
+									local exitTo = nil
+
+									while true do
+										if not (q_1 <= 0) then
+											exitTo = 1
+											break
+										else
+											if F_1 >= O_1 then
+												v57 = F_1
+												n8 = (v57 - 1) / 4 + 1
+												n9 = n7 - v57 + 1
+												n10 = 256 ^ n9
+
+												if n9 > 4 then
+													n9 = 4
+												end
+
+												str3 = arg.l3 .. n9
+												n11 = tbl11[n8] + tbl10[n8]
+												x2 ..= v29(str3, bit32.bxor(v20(str3, arg5, v57), n11) % n10)
+												continue
+											end
+
+											break
+										end
+									end
+
+									if exitTo == 1 then
+										if F_1 <= O_1 then
+											v57 = F_1
+											continue
+										end
+									end
+
+									break
+								end
+							end
+
+							return x2
+						else
+							if F_1 >= O_1 then
+								v57 = F_1
+								n8 = (v57 - 1) / 4 + 1
+								n9 = n7 - v57 + 1
+								n10 = 256 ^ n9
+
+								if n9 > 4 then
+									n9 = 4
+								end
+
+								str3 = arg.l3 .. n9
+								n11 = tbl11[n8] + tbl10[n8]
+								x2 ..= v29(str3, bit32.bxor(v20(str3, arg5, v57), n11) % n10)
+								continue
+							end
+
+							break
+						end
+					end
+
+					return x2
+				end))
+			end
+
+			local function fn21(arg2, arg3, arg4, arg5)
+				if not fn2(arg2) then
+					local z3 = arg.Z3
+					local v56 = q(arg2)
+
+					if not fn7(z3, v56) then
+						local tbl10 = {
+							[56] = 8,
+							[57] = 9,
+							[55] = 7,
+							[98] = 11,
+							[102] = 15,
+							[100] = 13,
+							[52] = 4,
+							[97] = 10,
+							[54] = 6,
+							[50] = 2,
+							[49] = 1,
+							[53] = 5,
+							[66] = 11,
+							[70] = 15,
+							[65] = 10,
+							[67] = 12,
+							[101] = 14,
+							[51] = 3,
+							[99] = 12,
+							[68] = 13,
+							[48] = 0,
+							[69] = 14,
+						}
+
+						local tbl11 = {
+							arg.I3,
+							arg.T3,
+							arg.t3,
+							arg.a3,
+							"0",
+							arg.y3,
+							arg.od,
+							arg.m3,
+							arg.jd,
+							arg.id,
+							arg.Xd,
+							arg.Wd,
+							arg.dd,
+							arg.Yd,
+							arg.Md,
+							arg.Ed,
+						}
+
+						local v57 = arg.V
+						local tbl12 = {}
+						local n7 = (934481361 * -1785360703 + -1861365243) % 4294967296
+						local n8 = 128 + n7 % 128
+						local n9 = (934481361 * n7 + -1861365243) % 4294967296
+						local n10 = 1 + n9 % n8
+						local exitTo3 = nil
+						local v58, str3
+
+						while true do
+							if not (q_1 <= 0) then
+								exitTo3 = 1
+								break
+							else
+								if F_1 >= O_1 then
+									v58 = F_1
+									str3 = ""
+
+									while true do
+										if not (q_2 <= 0) then
+											if F_2 <= O_2 then
+												n9 = (934481361 * n9 + -1861365243) % 4294967296
+												str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+												continue
+											end
+
+											break
+										else
+											if F_2 >= O_2 then
+												n9 = (934481361 * n9 + -1861365243) % 4294967296
+												str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+												continue
+											end
+
+											break
+										end
+									end
+
+									v17(str3, 1, 64)
+
+									if v58 == n10 then
+										v57 = { v17(arg2, 1, 64) }
+									end
+
+									continue
+								end
+
+								break
+							end
+						end
+
+						if exitTo3 == 1 then
+							if F_1 <= O_1 then
+								v58 = F_1
+
+								while true do
+									str3 = ""
+
+									while true do
+										if not (q_2 <= 0) then
+											if F_2 <= O_2 then
+												n9 = (934481361 * n9 + -1861365243) % 4294967296
+												str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+												continue
+											end
+
+											break
+										else
+											if F_2 >= O_2 then
+												n9 = (934481361 * n9 + -1861365243) % 4294967296
+												str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+												continue
+											end
+
+											break
+										end
+									end
+
+									v17(str3, 1, 64)
+
+									if v58 == n10 then
+										v57 = { v17(arg2, 1, 64) }
+										local exitTo = nil
+
+										while true do
+											if not (q_1 <= 0) then
+												exitTo = 1
+												break
+											else
+												if F_1 >= O_1 then
+													v58 = F_1
+													str3 = ""
+
+													while true do
+														if not (q_2 <= 0) then
+															if F_2 <= O_2 then
+																n9 = (934481361 * n9 + -1861365243) % 4294967296
+																str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+																continue
+															end
+
+															break
+														else
+															if F_2 >= O_2 then
+																n9 = (934481361 * n9 + -1861365243) % 4294967296
+																str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+																continue
+															end
+
+															break
+														end
+													end
+
+													v17(str3, 1, 64)
+
+													if v58 == n10 then
+														v57 = { v17(arg2, 1, 64) }
+													end
+
+													continue
+												end
+
+												break
+											end
+										end
+
+										if exitTo == 1 then
+											if F_1 <= O_1 then
+												v58 = F_1
+												continue
+											end
+											break
+										end
+
+										break
+									end
+
+									local exitTo2 = nil
+
+									while true do
+										if not (q_1 <= 0) then
+											exitTo2 = 1
+											break
+										else
+											if F_1 >= O_1 then
+												v58 = F_1
+												str3 = ""
+
+												while true do
+													if not (q_2 <= 0) then
+														if F_2 <= O_2 then
+															n9 = (934481361 * n9 + -1861365243) % 4294967296
+															str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+															continue
+														end
+
+														break
+													else
+														if F_2 >= O_2 then
+															n9 = (934481361 * n9 + -1861365243) % 4294967296
+															str3 ..= tbl11[1 + (n9 - n9 % 268435456) / 268435456 % 16]
+															continue
+														end
+
+														break
+													end
+												end
+
+												v17(str3, 1, 64)
+
+												if v58 == n10 then
+													v57 = { v17(arg2, 1, 64) }
+												end
+
+												continue
+											end
+
+											break
+										end
+									end
+
+									if exitTo2 == 1 then
+										if F_1 <= O_1 then
+											v58 = F_1
+											continue
+										end
+										break
+									end
+
+									break
+								end
+							end
+						end
+
+						while true do
+							local v59
+
+							if not (q_1 <= 0) then
+								if not (F_1 <= O_1) then
+									break
+								end
+								v59 = F_1
+							else
+								if not (F_1 >= O_1) then
+									break
+								end
+								v59 = F_1
+							end
+
+							local n11 = v59 * 2 + 1
+							local v60 = v57[n11]
+							local v61 = v57[n11 + 1]
+							if fn2(v60) then
+								return arg.V
+							end
+
+							if fn2(v61) then
+								return arg.V
+							end
+							tbl12[v59 + 1] = tbl10[v60] * 16 + tbl10[v61]
+						end
+
+						fn20(arg3, tbl12, arg4)
+						return v2()
+					end
+				end
+
+				return arg.V
+			end
+
+			return v50
+		end,
+		o3 = xpcall,
+		w3 = "__index",
+		N = "traceback",
+		T3 = "c",
+		q3 = bit32.lshift,
+		z = "gsub",
+		C3 = "getfenv",
+		V = nil,
+		y3 = "9",
+		s3 = "number",
+		J3 = "setfenv",
+		P = "yield",
+		i3 = "slnaf",
+		t = "isvararg",
+		b3 = " --[[%s]] return setfenv(function(...) return %s(...) end, setmetatable({ [\"%s\"] = ... }, { __index = getfenv((...)) })) ",
+		D = "[C]",
+		H = "find",
+		P3 = ":(%d+)[:\r\n]",
+		l = "linedefined",
+	}):o()
+end
+
+-- lifted on its own (upvalues it uses come first in the parameter list)
+local function recovered_proto_p_21()
+	local tbl = { 4587 }
+	local tbl2 = { { 5770 } }
+
+	if not game:GetService("nil") == nil then
+		local v2 = luraph_undecrypted_function
+		v2()
+		LPH_CRASH()
+	end
+
+	local v2 = luraph_undecrypted_function
+	v2()
+	local v3 = luraph_undecrypted_function
+	v3()
+
+	luraph_runtime1(function()
+		if not game:GetService("nil") ~= nil then
+			return
+		end
+
+		while true do
+		end
+	end)()
+
+	local tbl3 = {}
+	local tbl4 = { {}, { setmetatable } }
+	local tbl5 = { { request } }
+	local tbl6 = {}
+	local tbl7 = { { {}, { tostring } }, {} }
+	local tbl8 = {}
+	local tbl9 = {}
+	local tbl10 = { game:GetService(nil).JSONDecode }
+	tbl9[1] = {}
+	tbl9[2] = tbl10
+	tbl8[1] = {}
+	tbl8[2] = tbl9
+	tbl6[1] = tbl7
+	tbl6[2] = tbl8
+	tbl6[3] = {}
+	local tbl11 = { { type } }
+	local tbl12 = { luraph_undecrypted_function, {}, pcall }
+	tbl3[1] = tbl4
+	tbl3[2] = tbl5
+	tbl3[3] = { {}, {} }
+	tbl3[4] = tbl6
+	tbl3[5] = {}
+	tbl3[6] = { { { "stack" } }, { { luraph_undecrypted_function }, {} } }
+	tbl3[7] = {}
+	tbl3[8] = tbl11
+	tbl3[9] = tbl12
+
+	if getgenv().__KetamineShared ~= nil then
+		local v4 = luraph_undecrypted_function
+		v4()
+		LPH_CRASH()
+	end
+
+	local tbl13 = { __tostring = crash }
+	tbl3[1][2][1]({ __index = luraph_undecrypted_function }, tbl13)
+	newproxy(true)
+	local tbl14 = { { {} }, { { {} }, {} }, luraph_undecrypted_function }
+	error("devirt: table.move with symbolic positions (at 0:1540)")
+end
+
+-- ============================================================
+-- ------------------------------------------------------------
+--  recovered functions : 56
+--  runtime-built funcs : 2 (lifted separately: named from what they do, else recovered_proto_*)
+--  output lines         : 4390
+--  Roblox API calls     : 3
+--                         a function on its first call; these never ran)
+--  unlifted VM blocks   : 7 (shown as error("devirt: ...") lines)
+-- ------------------------------------------------------------
+-- ============================================================
+-- NOTE: partial lift: 7 VM block(s) could not be lifted; each one is an
+-- error("devirt: ...") line above. Everything else is recovered code.
+
+--deobf by daily deobf
