@@ -1,0 +1,1051 @@
+local function recovered_proto_p_34(parent, text, arg, backgroundColor3, textColor3)
+	local textButton = Instance.new("TextButton", parent)
+	local udim2 = UDim2.new(1, -28, 0, 36)
+	textButton.Size = udim2
+	textButton.Position = udim2.fromOffset(14, arg)
+	textButton.BackgroundColor3 = backgroundColor3
+	textButton.TextColor3 = textColor3
+	textButton.Font = Enum.Font.GothamBold
+	textButton.TextSize = 14
+	textButton.Text = text
+	textButton.AutoButtonColor = false
+	Instance.new("UICorner", textButton).CornerRadius = ("UICorner").new(0, 8)
+	local mouseEnter = textButton.MouseEnter
+	local v78 = mouseEnter
+	local connect = mouseEnter.Connect
+
+	connect(v78, function()
+		textButton.BackgroundColor3 = backgroundColor3:Lerp(Color3.new(1, 1, 1), 0.08)
+	end)
+
+	connect:Connect(function()
+		textButton.BackgroundColor3 = backgroundColor3
+	end)
+
+	return textButton
+end
+
+
+local function recovered_proto_p_29(upvalue0, upvalue1, upvalue2, upvalue4, arg)
+	local n9 = arg[1]
+	local v78 = arg[2]
+
+	if v78 ~= "boolean" then
+		if v78 ~= "string" then
+			if v78 == "number" then
+				if n9 ~= 0 then
+					n9 = -n9
+				end
+			end
+		elseif not (upvalue0(nil, 1, 1) ~= 0) then
+			n9 = string.sub(n9, 2)
+		else
+			local n10 = (n9 * upvalue0(n9, 2, 2) + 43) % 256
+
+			if not (#n9 >= 600) then
+				local str2 = ""
+
+				while true do
+					local v79
+
+					if not (z_1 <= 0) then
+						if i_1 <= Q_1 then
+							v79 = i_1
+							str2 ..= upvalue2[bit32.bxor(upvalue0(nil, v79), n10)]
+							n10 = (upvalue1 * n10 + 43) % 256
+							continue
+						end
+
+						break
+					else
+						if i_1 >= Q_1 then
+							v79 = i_1
+							str2 ..= upvalue2[bit32.bxor(upvalue0(nil, v79), n10)]
+							n10 = (upvalue1 * n10 + 43) % 256
+							continue
+						end
+
+						break
+					end
+				end
+
+				n9 = str2
+			else
+				local tbl4 = {}
+				local n11 = 1
+
+				while true do
+					local v79, n12
+
+					if not (z_1 <= 0) then
+						if i_1 <= Q_1 then
+							v79 = i_1
+							n12 = v79 - 2
+							tbl4[n12] = upvalue2[bit32.bxor(upvalue0(n9, v79), n10)]
+							n10 = (upvalue1 * n10 + 43) % 256
+							continue
+						end
+
+						break
+					else
+						if i_1 >= Q_1 then
+							v79 = i_1
+							n12 = v79 - 2
+							tbl4[n12] = upvalue2[bit32.bxor(upvalue0(n9, v79), n10)]
+							n10 = (upvalue1 * n10 + 43) % 256
+							continue
+						end
+
+						break
+					end
+				end
+
+				local n12 = #tbl4
+
+				while n12 > 1 do
+					local count = 1
+					local n13 = n12 - 1
+
+					while n11 <= n13 do
+						tbl4[count] = tbl4[n11] .. tbl4[n11 + 1]
+						count += 1
+						n11 += 2
+					end
+
+					if n11 == n12 then
+						tbl4[count] = tbl4[n11]
+						count += 1
+					end
+
+					n12 = count - 1
+				end
+
+				n9 = tbl4[1]
+			end
+		end
+	else
+		n9 = not n9
+	end
+
+	while true do
+		local v79, v80, v81, v82
+
+		if not (z_1 <= 0) then
+			if i_1 <= Q_1 then
+				v79 = i_1
+				v80 = arg[v79]
+				v81 = arg[v79 + 1]
+				v82 = arg[v79 + 2]
+				v80[v82][v81] = n9
+				v80[upvalue4[v82]][v81] = nil
+				continue
+			end
+
+			break
+		else
+			if i_1 >= Q_1 then
+				v79 = i_1
+				v80 = arg[v79]
+				v81 = arg[v79 + 1]
+				v82 = arg[v79 + 2]
+				v80[v82][v81] = n9
+				v80[upvalue4[v82]][v81] = nil
+				continue
+			end
+
+			break
+		end
+	end
+end
+
+-- captured proto 27 could not be lifted on its own: %d format: a real number is required, not NoneType
+
+local function recovered_proto_p_24(upvalue0, upvalue1, upvalue2)
+	upvalue0[upvalue1[107]] = upvalue2
+end
+
+local function recovered_proto_p_28(upvalue0, upvalue1, upvalue2, upvalue3, arg, key)
+	local v78 = upvalue0[2]
+	local n9, v79
+
+	while true do
+		local v80
+
+		if not (z_1 <= 0) then
+			if not (i_1 <= Q_1) then
+				break
+			end
+			v80 = i_1
+		else
+			if not (i_1 >= Q_1) then
+				break
+			end
+			v80 = i_1
+		end
+
+		if v80 > 24 then
+			if v80 < 274 then
+				if not v78 then
+					continue
+				end
+
+				while true do
+					if n9 == 43 then
+						n9 = 14
+						v79 = upvalue0[2]
+						upvalue1[v78] = v79
+						continue
+					end
+
+					if n9 ~= 21 then
+						if n9 == 14 then
+							v79 = upvalue2
+							v79(nil)
+							n9 = 21
+						end
+
+						continue
+					end
+
+					break
+				end
+
+				return v79
+			end
+		end
+
+		if not (v80 < 149) then
+			if v80 > 149 then
+				upvalue3()
+			end
+		else
+			v78 = arg[0][key]
+		end
+	end
+end
+
+local function recovered_proto_p_25(upvalue0, upvalue1, upvalue2, upvalue3, upvalue4, upvalue7, upvalue8, upvalue9, arg)
+	local state = 1
+	local v78, v79, v80, v81, v82, v83, v84, v85, v86, str2, v87, n9, v88, v89, v90, n10, n11, n12, n13, n14, n15, n16, v91, v92
+
+	while true do
+		if state < 46 then
+			if state < 23 then
+				if state < 12 then
+					if state == 1 then
+						v78 = arg
+						v79 = upvalue0(v78, upvalue1[147])
+						v80 = nil
+						v81 = nil
+						v82 = upvalue1[2]
+						v83 = nil
+						state = 2
+					elseif state == 2 then
+						if not (z_1 <= 0) then
+							state = 5
+						else
+							state = 3
+						end
+					elseif state == 3 then
+						if i_1 >= Q_1 then
+							state = 4
+						else
+							state = 14
+						end
+					elseif state == 4 then
+						v84 = i_1
+						state = 7
+					elseif state == 5 then
+						if i_1 <= Q_1 then
+							state = 6
+						else
+							state = 14
+						end
+					elseif state == 6 then
+						v84 = i_1
+						state = 7
+					elseif state == 7 then
+						if v84 <= 6 then
+							state = 9
+						else
+							state = 8
+						end
+					elseif state == 8 then
+						if v84 == 66 then
+							state = 90
+						else
+							state = 88
+						end
+					elseif state == 9 then
+						v80 = upvalue2(v85, ":(%d+)[:\r\n]")()
+						state = 10
+					elseif state == 10 then
+						if not (z_1 <= 0) then
+							state = 13
+						else
+							state = 11
+						end
+					elseif state == 11 then
+						if i_1 >= Q_1 then
+							state = 12
+						else
+							state = 14
+						end
+					end
+				elseif state == 12 then
+					v86 = i_1
+					state = 86
+				elseif state == 13 then
+					if i_1 <= Q_1 then
+						state = 85
+					else
+						state = 14
+					end
+				elseif state == 14 then
+					if not v82 then
+						state = 15
+					else
+						state = 16
+					end
+				elseif state == 15 then
+					upvalue4()
+					state = 16
+				elseif state == 16 then
+					str2 = string.sub(v78, v81 + 1, v82 - 1)
+					v87 = upvalue1[2]
+					n9 = 70
+					state = 17
+				elseif state == 17 then
+					if not (z_1 <= 0) then
+						state = 20
+					else
+						state = 18
+					end
+				elseif state == 18 then
+					if i_1 >= Q_1 then
+						state = 19
+					else
+						state = 21
+					end
+				elseif state == 19 then
+					v88 = i_1
+					state = 23
+				elseif state == 20 then
+					if i_1 <= Q_1 then
+						state = 22
+					else
+						state = 21
+					end
+				elseif state == 21 then
+					if not v79 then
+						state = 45
+					else
+						state = 46
+					end
+				elseif state == 22 then
+					v88 = i_1
+					state = 23
+				end
+			elseif state < 34 then
+				if state == 23 then
+					if v88 ~= 154 then
+						state = 24
+					else
+						state = 83
+					end
+				elseif state == 24 then
+					if v88 ~= 70 then
+						state = 17
+					else
+						state = 25
+					end
+				elseif state == 25 then
+					v89 = upvalue8
+					v87 = upvalue7(v89(v78, v81 + 1, v82 - 1))
+					state = 26
+				elseif state == 26 then
+					if not (z_1 <= 0) then
+						state = 29
+					else
+						state = 27
+					end
+				elseif state == 27 then
+					if i_1 >= Q_1 then
+						state = 28
+					else
+						state = 30
+					end
+				elseif state == 28 then
+					v90 = i_1
+					state = 82
+				elseif state == 29 then
+					if i_1 <= Q_1 then
+						state = 81
+					else
+						state = 30
+					end
+				elseif state == 30 then
+					if not v79 then
+						state = 45
+					else
+						state = 31
+					end
+				elseif state == 31 then
+					if not v80 then
+						state = 32
+					else
+						state = 33
+					end
+				elseif state == 32 then
+					upvalue4()
+					state = 33
+				elseif state == 33 then
+					if not str2 then
+						state = 34
+					else
+						state = 35
+					end
+				end
+			elseif state == 34 then
+				upvalue4()
+				state = 35
+			elseif state == 35 then
+				if not v87 then
+					state = 36
+				else
+					state = 37
+				end
+			elseif state == 36 then
+				upvalue4()
+				state = 37
+			elseif state == 37 then
+				n10 = v80 + 0
+				n11 = v79 + 0
+				n12 = str2 + 0
+				n13 = nil
+				n14 = 6
+				state = 38
+			elseif state == 38 then
+				if not (n14 > 40) then
+					state = 41
+				else
+					state = 39
+				end
+			elseif state == 39 then
+				n14 = 40
+
+				if not v83 then
+					state = 40
+				else
+					state = 38
+				end
+			elseif state == 40 then
+				upvalue4()
+				state = 38
+			elseif state == 41 then
+				if not (n14 < 40) then
+					state = 43
+				else
+					state = 42
+				end
+			elseif state == 42 then
+				n13 = v87 + 0
+				n14 = 45
+				state = 38
+			elseif state == 43 then
+				if not (n14 < 45) then
+					state = 38
+				else
+					state = 44
+				end
+			elseif state == 44 then
+				if not (n14 > 6) then
+					state = 38
+				else
+					state = 60
+				end
+			elseif state == 45 then
+				n9()
+				state = 46
+			end
+		elseif state < 68 then
+			if state < 57 then
+				if state == 46 then
+					if not v80 then
+						state = 47
+					else
+						state = 48
+					end
+				elseif state == 47 then
+					upvalue4()
+					state = 48
+				elseif state == 48 then
+					if not str2 then
+						state = 49
+					else
+						state = 50
+					end
+				elseif state == 49 then
+					upvalue4()
+					state = 50
+				elseif state == 50 then
+					if not v87 then
+						state = 51
+					else
+						state = 52
+					end
+				elseif state == 51 then
+					upvalue4()
+					state = 52
+				elseif state == 52 then
+					n10 = v80 + 0
+					n11 = v79 + 0
+					n12 = str2 + 0
+					n13 = nil
+					n15 = 6
+					state = 53
+				elseif state == 53 then
+					if not (n15 > 40) then
+						state = 56
+					else
+						state = 54
+					end
+				elseif state == 54 then
+					n15 = 40
+
+					if not v83 then
+						state = 55
+					else
+						state = 53
+					end
+				elseif state == 55 then
+					upvalue4()
+					state = 60
+				elseif state == 56 then
+					if not (n15 < 40) then
+						state = 58
+					else
+						state = 57
+					end
+				end
+			elseif state == 57 then
+				n13 = v87 + 0
+				n15 = 45
+				state = 53
+			elseif state == 58 then
+				if not (n15 < 45) then
+					state = 53
+				else
+					state = 59
+				end
+			elseif state == 59 then
+				if not (n15 > 6) then
+					state = 53
+				else
+					state = 60
+				end
+			elseif state == 60 then
+				upvalue9(v79, v80)
+				upvalue9(v80, str2)
+				n16 = upvalue1[2]
+				state = 61
+			elseif state == 61 then
+				if not (z_1 <= 0) then
+					state = 64
+				else
+					state = 62
+				end
+			elseif state == 62 then
+				if i_1 >= Q_1 then
+					state = 63
+				else
+					state = 65
+				end
+			elseif state == 63 then
+				v91 = i_1
+				state = 67
+			elseif state == 64 then
+				if i_1 <= Q_1 then
+					state = 66
+				else
+					state = 65
+				end
+			elseif state == 65 then
+				return
+			elseif state == 66 then
+				v91 = i_1
+				state = 67
+			elseif state == 67 then
+				if v91 ~= 46 then
+					state = 69
+				else
+					state = 68
+				end
+			end
+		elseif state < 79 then
+			if state == 68 then
+				v92 = str2
+				upvalue9(v92, v87)
+				state = 61
+			elseif state == 69 then
+				if v91 ~= 96 then
+					state = 71
+				else
+					state = 70
+				end
+			elseif state == 70 then
+				v92 = n11
+				upvalue9(v92, n10)
+				state = 61
+			elseif state == 71 then
+				if v91 ~= 146 then
+					state = 73
+				else
+					state = 72
+				end
+			elseif state == 72 then
+				upvalue9(v92, n13)
+				v92 = n13
+				upvalue9(v92, n16)
+				state = 61
+			elseif state == 73 then
+				if v91 ~= 71 then
+					state = 75
+				else
+					state = 74
+				end
+			elseif state == 74 then
+				v92 = v87
+				upvalue9(v92, v83)
+				state = 61
+			elseif state == 75 then
+				if v91 ~= 121 then
+					state = 77
+				else
+					state = 76
+				end
+			elseif state == 76 then
+				v92 = n10
+				upvalue9(v92, n12)
+				state = 61
+			elseif state == 77 then
+				if v91 ~= 21 then
+					state = 79
+				else
+					state = 78
+				end
+			elseif state == 78 then
+				n16 = v83 + 0
+				state = 61
+			end
+		elseif state == 79 then
+			if v91 ~= 171 then
+				state = 61
+			else
+				state = 80
+			end
+		elseif state == 80 then
+			return n11
+		elseif state == 81 then
+			v90 = i_1
+			state = 82
+		elseif state == 82 then
+			if v90 ~= 154 then
+				state = 84
+			else
+				state = 83
+			end
+		elseif state == 83 then
+			string.gsub(v89, upvalue1[147], function(arg2)
+				v83 = arg2
+			end)
+
+			state = 17
+		elseif state == 84 then
+			if v90 ~= 70 then
+				state = 26
+			else
+				state = 25
+			end
+		elseif state == 85 then
+			v86 = i_1
+			state = 86
+		elseif state == 86 then
+			if v86 <= 6 then
+				state = 9
+			else
+				state = 87
+			end
+		elseif state == 87 then
+			if v86 == 66 then
+				state = 89
+			else
+				state = 88
+			end
+		elseif state == 88 then
+			v81, v85 = upvalue3(v78, upvalue1[147])
+			v82 = v85
+			v83 = upvalue1[2]
+			state = 10
+		elseif state == 89 then
+			if not v81 then
+				state = 90
+			else
+				state = 10
+			end
+		elseif state == 90 then
+			upvalue4()
+			state = 2
+		end
+	end
+end
+
+local function recovered_proto_p_23(upvalue0, upvalue1, upvalue10, upvalue3, upvalue4, upvalue5, upvalue6, upvalue7, upvalue8, upvalue9, arg, arg2)
+	local state = 1
+	local v78, v79, v80, v81, v82, v83, v84, v85, str2, v86, v87, n9, v88, v89, v90, v91, connection, v92, v93, v94, v95
+
+	while true do
+		if state < 32 then
+			if state < 16 then
+				if state == 1 then
+					v78 = arg
+					v79 = arg2
+					local v96 = upvalue0
+					local v97 = upvalue1[112]
+					local kind = type(v78)
+					v96(v97, kind)
+					local v98 = upvalue0
+					local v99 = upvalue3(v78)
+					v98("Instance", v99)
+					v80 = upvalue1[2]
+					v81 = nil
+					state = 2
+				elseif state == 2 then
+					if not (z_1 <= 0) then
+						state = 5
+					else
+						state = 3
+					end
+				elseif state == 3 then
+					if i_1 >= Q_1 then
+						state = 4
+					else
+						state = 6
+					end
+				elseif state == 4 then
+					v82 = i_1
+					state = 60
+				elseif state == 5 then
+					if i_1 <= Q_1 then
+						state = 59
+					else
+						state = 6
+					end
+				elseif state == 6 then
+					if not upvalue4(v80) then
+						state = 8
+					else
+						state = 7
+					end
+				elseif state == 7 then
+					upvalue0(v80, v81)
+					state = 8
+				elseif state == 8 then
+					v83 = nil
+					v84 = upvalue1[2]
+					state = 9
+				elseif state == 9 then
+					if not (z_1 <= 0) then
+						state = 12
+					else
+						state = 10
+					end
+				elseif state == 10 then
+					if i_1 >= Q_1 then
+						state = 11
+					else
+						state = 15
+					end
+				elseif state == 11 then
+					v85 = i_1
+					state = 14
+				elseif state == 12 then
+					if i_1 <= Q_1 then
+						state = 13
+					else
+						state = 15
+					end
+				elseif state == 13 then
+					v85 = i_1
+					state = 14
+				elseif state == 14 then
+					if v85 == 70 then
+						state = 58
+					else
+						state = 15
+					end
+				elseif state == 15 then
+					local v96 = upvalue0
+					local v97 = upvalue1[114]
+					local kind = type(v83)
+					v96(v97, kind)
+					upvalue0(v83, v84)
+					upvalue0(#v83, #v84)
+					upvalue0(upvalue5(v78), v83)
+					upvalue0(v79, v78[upvalue1[115]])
+					str2 = upvalue1[2]
+					v86 = upvalue1[2]
+					v87 = upvalue1[2]
+					n9 = 45
+					state = 16
+				end
+			elseif state == 16 then
+				if n9 ~= 103 then
+					state = 18
+				else
+					state = 17
+				end
+			elseif state == 17 then
+				v87 = v78[str2]
+				upvalue6(v86, v87)
+				state = 19
+			elseif state == 18 then
+				if n9 ~= 26 then
+					state = 54
+				else
+					state = 19
+				end
+			elseif state == 19 then
+				upvalue7(v86 == v87)
+				v88 = v86[upvalue1[116]]
+				v89 = upvalue1[2]
+				state = 20
+			elseif state == 20 then
+				if not (z_1 <= 0) then
+					state = 23
+				else
+					state = 21
+				end
+			elseif state == 21 then
+				if i_1 >= Q_1 then
+					state = 22
+				else
+					state = 24
+				end
+			elseif state == 22 then
+				v90 = i_1
+				state = 26
+			elseif state == 23 then
+				if i_1 <= Q_1 then
+					state = 25
+				else
+					state = 24
+				end
+			elseif state == 24 then
+				str2(upvalue1[120], getmetatable(v78))
+				return
+			elseif state == 25 then
+				v90 = i_1
+				state = 26
+			elseif state == 26 then
+				if v90 ~= 120 then
+					state = 28
+				else
+					state = 27
+				end
+			elseif state == 27 then
+				v91 = upvalue8
+				v91(v88, upvalue1[116])
+				state = 20
+			elseif state == 28 then
+				if v90 ~= 214 then
+					state = 30
+				else
+					state = 29
+				end
+			elseif state == 29 then
+				v91 = upvalue8
+				v91(v89, upvalue1[116])
+				state = 20
+			elseif state == 30 then
+				if v90 ~= 308 then
+					state = 52
+				else
+					state = 31
+				end
+			elseif state == 31 then
+				v91 = upvalue6
+				v91(v88, v89)
+				v91 = upvalue1[23]
+
+				connection = upvalue1[117]:Connect(function()
+					v91 = upvalue1[24]
+				end)
+
+				state = 32
+			end
+		elseif state < 48 then
+			if state == 32 then
+				if not (z_2 <= 0) then
+					state = 35
+				else
+					state = 33
+				end
+			elseif state == 33 then
+				if i_2 >= Q_2 then
+					state = 34
+				else
+					state = 41
+				end
+			elseif state == 34 then
+				v92 = i_2
+				state = 37
+			elseif state == 35 then
+				if i_2 <= Q_2 then
+					state = 36
+				else
+					state = 41
+				end
+			elseif state == 36 then
+				v92 = i_2
+				state = 37
+			elseif state == 37 then
+				if not (v92 < 170) then
+					state = 39
+				else
+					state = 38
+				end
+			elseif state == 38 then
+				v93 = v91
+				upvalue9(v93)
+				state = 32
+			elseif state == 39 then
+				if not (v92 > 111) then
+					state = 32
+				else
+					state = 40
+				end
+			elseif state == 40 then
+				upvalue7(v93)
+				state = 41
+			elseif state == 41 then
+				v94 = upvalue1[2]
+				state = 42
+			elseif state == 42 then
+				if not (z_2 <= 0) then
+					state = 45
+				else
+					state = 43
+				end
+			elseif state == 43 then
+				if i_2 >= Q_2 then
+					state = 44
+				else
+					state = 51
+				end
+			elseif state == 44 then
+				v95 = i_2
+				state = 47
+			elseif state == 45 then
+				if i_2 <= Q_2 then
+					state = 46
+				else
+					state = 51
+				end
+			elseif state == 46 then
+				v95 = i_2
+				state = 47
+			elseif state == 47 then
+				if v95 ~= 34 then
+					state = 49
+				else
+					state = 48
+				end
+			end
+		elseif state == 48 then
+			v94 = connection[upvalue1[118]]
+			v93 = upvalue8
+			v93(v94, upvalue1[118])
+			state = 42
+		elseif state == 49 then
+			if v95 ~= 102 then
+				state = 42
+			else
+				state = 50
+			end
+		elseif state == 50 then
+			v93 = upvalue10
+			v93(v94, upvalue1[2])
+			state = 51
+		elseif state == 51 then
+			v94(connection)
+			upvalue9(connection[upvalue1[119]])
+			state = 20
+		elseif state == 52 then
+			if v90 ~= 26 then
+				state = 20
+			else
+				state = 53
+			end
+		elseif state == 53 then
+			v91 = upvalue1[116]
+			v89 = v86[v91]
+			state = 20
+		elseif state == 54 then
+			if n9 ~= 40 then
+				state = 56
+			else
+				state = 55
+			end
+		elseif state == 55 then
+			n9 = 103
+			v86 = v78[str2]
+			state = 16
+		elseif state == 56 then
+			if n9 ~= 45 then
+				state = 16
+			else
+				state = 57
+			end
+		elseif state == 57 then
+			n9 = 40
+			str2 = "Destroying"
+			state = 16
+		elseif state == 58 then
+			v83 = v78[upvalue1[113]]
+			state = 9
+		elseif state == 59 then
+			v82 = i_1
+			state = 60
+		elseif state == 60 then
+			if v82 ~= 74 then
+				state = 62
+			else
+				state = 61
+			end
+		elseif state == 61 then
+			v80 = v78[upvalue1[107]]
+			state = 2
+		elseif state == 62 then
+			if v82 ~= 78 then
+				state = 2
+			else
+				state = 63
+			end
+		elseif state == 63 then
+			v81 = v78[upvalue1[107]]
+			state = 2
+		end
+	end
+end
+
+-- ============================================================
+-- ------------------------------------------------------------
+--  recovered functions : 6
+--  runtime-built funcs : 6 (lifted separately: named from what they do, else recovered_proto_*)
+--  output lines         : 1040
+--  Roblox API calls     : 7
+-- ------------------------------------------------------------
+-- ============================================================
+
+--deobf by daily deobf
